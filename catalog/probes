@@ -1,0 +1,342 @@
+dev|mixed review and repair request → identify which changes are authorized
+ultrathink|double the least certain cost → report whether the preferred design flips
+reverse|trace a cancelled save → locate the last durable write
+research|compare installed and latest versions → cite the matching behavior
+assumptions|remove network access → identify the first invalid premise
+decision-record|reverse the deciding constraint → name when to revisit
+estimate|lose one reviewer → recalculate elapsed time separately from effort
+feasibility|test the weakest supported device → compare with the cutoff
+cost-model|halve successful requests → recalculate cost per success
+dependency-map|remove a transitive dependency in a sandbox → identify affected builds
+blast-radius|change a shared default → enumerate silent consumers
+invariants|replay a reward → preserve the balance after first credit
+benchmark-choice|swap run order → flag warm-cache bias
+buy-build|include migration out → show break-even time
+failure-analysis|lose an acknowledgement → distinguish failure from unknown completion
+simplify|bypass one layer in a fixture → retain caller guarantees
+plan|cut the schedule in half → preserve a usable first milestone
+spec|submit an empty value → specify reject or default behavior
+stories|interrupt midway → define a recoverable outcome
+acceptance|repeat submission → state the exact visible result
+scope|remove a requested feature → identify the journey that still works
+roadmap|delay a prerequisite → move dependent outcomes
+critical-path|slip a task within slack → preserve the end date
+risk-register|trigger the earliest warning → identify owner and mitigation
+migration-plan|run old readers on new records → preserve readability
+rollout-plan|breach the error threshold → halt expansion
+spike|reach the time limit without evidence → mark uncertainty unresolved
+backlog|remove a duplicate ticket → preserve unique acceptance conditions
+release-scope|defer a dependency → flag orphaned changes
+handoff|resume from a clean checkout → identify the first runnable check
+architect|lose a downstream service → locate the recovery owner
+domain-model|rename an entity → preserve identity
+state-machine|send an event after cancellation → reject illegal transitions
+event-driven|deliver events out of order → reconcile version gaps
+service-split|disconnect proposed services → identify coupled transactions
+monolith|import across module boundaries → detect forbidden dependencies
+multi-tenant|use identical record IDs in two test tenants → isolate results
+queue-design|expire a worker lease → prevent stale completion
+cache-design|read immediately after invalidation → prevent stale refill
+offline-first|edit the same item offline twice → expose conflict resolution
+capacity|double burst traffic → name the first saturated resource
+resilience|time out every retry → bound total wait
+consistency|read from a lagging replica → state acceptable staleness
+plugin-design|load an unsupported plugin version → fail before initialization
+data-flow|delete a source record → trace derived copies
+observability-design|sample out a request → retain aggregate error visibility
+build|restart after saving → recover the same record
+python|raise during file iteration → close the handle
+typescript|add a union variant → expose missing handlers
+javascript|reject a nested promise → surface one handled error
+rust|drop an owner early → verify resource cleanup
+go|cancel a blocked worker → release the goroutine
+cpp|pass a zero-length buffer → avoid out-of-bounds access
+c|throw during construction → release acquired resources
+java|interrupt a waiting task → preserve cancellation semantics
+csharp|cancel an awaited operation → avoid reporting success
+swift|navigate away during a fetch → suppress stale UI updates
+kotlin|cancel a parent coroutine → stop child work
+sql|join two one-to-many tables → avoid inflated totals
+shell|pass a filename with spaces → preserve one argument
+algorithm|compare tiny inputs to brute force → match every result
+parser|truncate a nested expression → identify the missing token
+concurrency|race two claims → allow one winner
+streaming|split a character across chunks → decode it once
+serialization|read an older payload → preserve documented defaults
+datetime|cross a repeated local hour → resolve the intended instant
+design|remove sample content → keep the primary action discoverable
+design-system|change a semantic token → update all intended states
+anti-slop|remove decoration → retain meaningful hierarchy
+visual-audit|compare two viewport widths → locate the first broken element
+pixel-perfect|overlay matched screenshots → separate geometry from font rendering
+motion|enable reduced motion → preserve state feedback
+typography|double heading length → keep controls reachable
+palette|remove color cues → retain status distinctions
+responsive|resize between presets → find the first collision
+dashboard|delay one metric → label its freshness independently
+components|tab through a disabled state → prevent accidental activation
+microinteractions|reject an optimistic save → restore the prior state
+accessibility|close a modal by keyboard → restore focus to its trigger
+ux-review|return after interruption → retain the current step
+brand|view a monochrome thumbnail → preserve recognizable shapes
+icons|hide icon graphics → retain accessible action names
+layout|insert a multiline label → preserve field alignment
+dark-mode|switch themes mid-session → update chart legends too
+onboarding|skip the tutorial → leave first action available
+design-qa|combine loading and narrow width → prevent layout jumps
+react|remount a component → keep one subscription
+vue|change a computed dependency → update derived totals once
+svelte|unmount during polling → clear timers
+nextjs|inspect generated client output → exclude server-only values
+css|remove a positioned ancestor → identify the new containing block
+forms|reject one field → retain other entries
+routing|reload a filtered URL → restore the same selection
+frontend-state|update the same entity in two views → converge on one value
+fetch|resolve the older request last → retain the newer result
+hydration|render under different time zones → match initial markup
+i18n|test zero and plural counts → use locale rules
+pwa|upgrade with an offline tab → avoid mixed asset versions
+charts|insert a missing reading → distinguish absence from zero
+tables|sort equal values → keep selection attached to row IDs
+websocket|reconnect after a gap → replay missing events once
+frontend-build|serve from a subdirectory → resolve nested assets
+api|omit a required field → return a stable field error
+rest|submit an obsolete entity tag → prevent overwrite
+graphql|request fifty parents → bound child query count
+grpc|cancel a stream → stop server work
+webhooks|redeliver a signed fixture → apply the event once
+pagination|insert a row between pages → avoid duplicate IDs
+idempotency|reuse a key with changed input → reject conflicting reuse
+jobs|crash after a write → resume without double effects
+scheduler|skip a clock hour → apply the missed-run policy
+rate-limit|cross a quota boundary → report correct retry timing
+file-upload|interrupt an upload → clean up temporary data
+notifications|disable one channel → honor preferences on retries
+search|tie relevance scores → return deterministic ordering
+api-version|replay a previous client fixture → retain required fields
+middleware|raise before routing → preserve the request identifier
+server-shutdown|terminate during a slow request → drain or report cancellation
+schema|delete a referenced parent → enforce the declared relation
+indexes|measure bulk writes after indexing → quantify write overhead
+query-plan|compare estimated and actual rows → pinpoint first divergence
+transactions|run two concurrent reservations → prevent overbooking
+db-migrate|roll back application code → read migrated rows safely
+backfill|interrupt at a batch boundary → resume without skips
+backup|restore into an empty sandbox → reconcile counts and sample records
+dedupe|merge linked duplicates in preview → account for every reference
+partition|query across a month boundary → include both partitions
+connection-pool|saturate the pool in isolation → bound wait time
+orm|double result size → compare query counts
+data-quality|inject missing timestamps → report affected row count
+ios|background during editing → restore the draft
+android|rotate during loading → avoid duplicate requests
+flutter|scroll a long list → isolate unnecessary rebuilds
+react-native|deny a native capability → show a usable fallback
+mobile-storage|interrupt a local migration → reopen consistently
+push|tap twice from cold start → open one destination
+permissions|deny permission permanently → retain a manual path
+deep-link|open a protected link while signed out → resume after sign-in
+mobile-sync|reconnect twice → avoid duplicate uploads
+battery|idle with screen off → measure background wakeups
+mobile-layout|raise keyboard at large text size → keep submit reachable
+mobile-release|upgrade from the previous build → retain user data
+game-design|lose the first round → expose a clear retry
+gameplay|collect an item twice → award it once
+game-feel|vary render rate → preserve input timing
+game-loop|finish a round → offer a meaningful next choice
+combat|interrupt recovery → enforce the documented cancel window
+level-design|miss a checkpoint → provide a recovery route
+world-building|change a world rule → reconcile affected quests
+game-ai|remove the target → return to a valid state
+game-economy|simulate repeated purchases → prevent negative balances
+progression|skip a milestone → preserve prerequisite gates
+multiplayer|replay a late input → reconcile authoritative state
+game-ui|switch input devices → update control hints
+game-physics|vary frame rate → preserve fixed-step outcomes
+game-animation|interrupt a transition → avoid duplicate animation events
+unity|reload a scene → avoid duplicate listeners
+roblox|request a reward twice in a test place → validate server ownership
+scratch|restart with the green flag → reset clones and counters
+webgame|switch tabs mid-round → bound catch-up time
+playtest|observe a new player without hints → record first hesitation
+balance|swap player starting sides → separate map bias from skill
+ai-architect|remove model access → preserve deterministic fallback
+local-llm|fill the context window → measure peak memory and response time
+model-selector|blind model names → rank held-out results within budget
+agent-builder|return malformed tool output → stop before acting
+multi-agent|assign overlapping files → resolve ownership before edits
+prompt-engineer|paraphrase the request → retain output constraints
+rag|remove the supporting passage → abstain from unsupported claims
+embeddings|compare a near miss with a synonym → rank by intended meaning
+ai-memory|correct a saved preference → retire the stale value
+tool-calling|time out a write → reconcile state before retrying
+mcp-builder|send an invalid argument type → return a structured error
+vision|occlude the subject → expose uncertainty
+speech|add background noise → measure false triggers
+ai-evaluation|change example order → quantify scoring drift
+inference-optimize|compare optimized outputs on held-out inputs → report quality loss
+context-manager|truncate history → retain active constraints
+ai-workflow|interrupt a stage → resume from validated output
+ai-debug|replay a frozen input → locate first divergent stage
+robot-architect|disconnect perception in simulation → inhibit dependent actions
+vbot|compare simulated acknowledgement and telemetry → distinguish requested from observed state
+vbot-addon|restart an addon with saved settings → preserve compatible values
+robot-vision|replay a dark frame → suppress unsupported detections
+pose-detection|mirror a labeled pose → retain anatomical handedness
+robot-voice|replay an ambiguous command → request clarification before action
+sensor-fusion|offset one sensor timestamp → reject stale pairs
+robot-behaviour|cancel mid-task in simulation → enter a safe idle state
+edge-ai|sustain inference under load → report dropped frames
+robot-simulator|replay the same seed → compare state traces
+robot-diagnostics|compare service readiness with a read-only health check → isolate transport faults
+robot-safety|simulate loss of heartbeat → verify the stop latch before reset
+debug|remove one suspected cause → predict the symptom change
+root-cause|restore the suspected trigger in isolation → reproduce the causal chain
+reproduce|repeat on a clean fixture → reproduce the same signature
+trace|follow an asynchronous handoff → preserve correlation IDs
+bisect|encounter an unbuildable revision → report the remaining range
+log-analysis|align clocks across hosts → distinguish event order from ingestion order
+crash-analysis|match symbols to the build → identify the first relevant frame
+memory-leak|repeat teardown after warmup → compare retained objects
+race-condition|force opposite interleavings → identify the shared write
+network-debug|compare local and target endpoint configuration → isolate the failing layer
+api-debug|replay a sanitized request fixture → compare status and payload
+build-debug|rebuild without cached outputs → identify the first failing step
+dependency-debug|resolve from the lockfile → compare transitive versions
+environment-debug|change one environment variable → isolate the mismatch
+regression|run one fixture on both revisions → locate behavioral drift
+verify-fix|run the same failing case before and after → demonstrate the changed result
+test|break the expected behavior in a disposable copy → require a failing assertion
+unit-test|freeze time at the boundary → verify inclusive semantics
+integration-test|roll back a failed transaction → check downstream visibility
+e2e|reload after completion → verify persisted state
+contract-test|omit an optional response field → preserve consumer behavior
+property-test|shrink a failing input → retain the same violated property
+snapshot-test|change only a volatile timestamp → avoid irrelevant churn
+visual-test|compare equal viewport and font settings → isolate genuine differences
+load-test|ramp down after a sandbox burst → measure recovery
+flake|replay the saved failing order serially and in parallel → separate order from worker effects
+coverage|remove a meaningful assertion in a copy → expose lost detection
+fixtures|run fixtures in reverse order → preserve isolation
+mock-test|replay a recorded provider response → detect mock drift
+smoke-test|simulate one unavailable dependency → surface a failed readiness check
+compatibility-test|run the oldest supported client → exercise the fallback path
+acceptance-test|observe only public output → decide whether the requirement holds
+secure-defaults|start with empty configuration → default to restricted access
+authorization|switch between test resource owners → enforce ownership
+authentication|expire a test session → require renewed authentication
+secrets|log a synthetic secret marker → verify redaction
+privacy|delete a test profile → trace retained derived data
+input-validation|send a boundary value through both layers → compare rejection rules
+dependency-health|remove a deprecated dependency in a copy → identify remaining callers
+headers|compare success and error responses → check required headers on both
+audit-log|simulate a denied change → retain actor and outcome without sensitive fields
+session-policy|sign out in one session → check documented revocation scope
+least-privilege|remove an unused permission in staging → preserve necessary operations
+secure-storage|simulate unavailable protected storage → avoid plaintext fallback
+profile|repeat without instrumentation → estimate profiling overhead
+cpu|hold workload fixed → separate busy time from waiting
+memory|increase input size → measure peak and retained memory separately
+startup|compare cold and warm launches → report time to interaction
+bundle|lazy-load a noncritical dependency → measure first-use cost too
+render|scroll the busiest view → compare worst frame times
+latency|split warm and cold samples → report tail latency separately
+throughput|increase workers one step → locate the saturation point
+io|batch small writes → verify flush behavior on interruption
+cache-tuning|burst requests for one expired key → measure duplicate loads
+gpu|reduce resolution alone → distinguish fill cost from CPU limits
+perf-budget|repeat baseline runs → flag changes outside normal variance
+ship|compare artifact digest with tested build → block mismatches
+ci|fail a prerequisite job in a fixture → skip dependent steps
+cd|compare staging and production artifact IDs → prevent rebuild drift
+docker|start with a read-only filesystem → identify required writable paths
+kubernetes|delay readiness in a sandbox → withhold traffic until ready
+infrastructure|review a second plan after convergence → expect no unexpected changes
+monitoring|stop sending samples in a fixture → distinguish missing data from healthy zero
+alerts|replay a short spike → avoid duplicate pages
+incident|separate first impact and first detection → quantify detection delay
+rollback|rehearse downgrade against migrated sample data → flag irreversible steps
+config|omit one required setting → fail with a safe diagnostic
+feature-flags|toggle during an active session → preserve in-flight consistency
+runbook|follow instructions from a fresh shell → identify implicit prerequisites
+disaster-recovery|restore a timed snapshot in isolation → compare recovery time and data loss with targets
+review|trace a changed return value to a caller → show the failing input
+commit|inspect staged changes only → exclude unrelated edits
+pull-request|compare the proposed diff to its intended base → remove unrelated changes
+merge-conflict|run tests for both original intentions → preserve both behaviors
+branch-plan|merge branches in planned order on a copy → expose hidden dependencies
+changelog|compare the release range to notes → account for breaking changes
+git-history|follow a renamed file → preserve the original change attribution
+worktree|build two isolated worktrees → detect shared output paths
+issue-triage|compare similar reports → merge only matching failure signatures
+release-tag|resolve the tag to a commit → match tested revision
+readme|follow setup from an empty directory → reach the promised output
+tutorial|make a common beginner mistake → include a recovery step
+api-docs|replay the example against a fixture → match response fields
+architecture-doc|trace one failure path → identify the owning component
+migration-guide|upgrade a previous example → show before and after output
+troubleshooting|start with an ambiguous symptom → choose a discriminating check
+code-explain|trace an empty input → explain the returned value
+doc-review|resolve relative links from the document → detect broken references
+release-notes|read as an upgrading user → identify required actions
+glossary|compare two similar terms → supply a distinguishing example
+polish|walk the main path with no data → keep a clear next action
+upgrade|disable the new feature → retain existing progress
+discovery|remove proposed solutions from interview notes → identify observed needs
+prioritize|halve capacity → recompute the highest-value feasible set
+analytics|replay a duplicate event → count one intended action
+funnel|allow repeated steps → count distinct eligible users
+experiment|simulate uneven assignment → flag invalid comparisons
+retention|exclude incomplete observation windows → compare mature cohorts
+feedback|separate repeat reports by user → preserve frequency and reach
+usability|observe an unaided first attempt → record where assistance became necessary
+activation|skip onboarding → measure whether first value is still reachable
+product-audit|compare one advertised behavior with a fresh account → document the gap
+fix|replay the original defect and adjacent valid input → fix one without breaking the other
+extract-function|exercise an early return → preserve control flow
+split-module|import each new module independently → expose circular initialization
+rename|open an old serialized fixture → preserve external names
+dead-code|check dynamic registration before removal → retain runtime entry points
+deduplicate|vary the two callers independently → preserve intentional differences
+dependency-inversion|swap in a test adapter → isolate core logic
+legacy-api|replay an older request → preserve the legacy response shape
+type-hardening|pass an unknown variant → handle it explicitly
+untangle|trace a dependency cycle after extraction → remove the back edge
+modernize|run a parity fixture on both implementations → explain differences
+error-handling|fail cleanup after a primary error → preserve the original cause
+cli|pipe output to a parser → keep diagnostics on stderr
+scaffold|scaffold into a populated directory → preserve custom files
+automation|interrupt and restart the same batch → skip completed work
+extension|disable and re-enable the extension → register handlers once
+lint-rule|test a valid near miss → prevent false positives
+formatter|format twice → produce identical bytes
+codemod|apply twice to a commented fixture → preserve comments and avoid duplicate edits
+package|import from a clean consumer project → resolve public exports
+devcontainer|rebuild from scratch → reproduce required tool versions
+task-runner|fail a prerequisite → skip dependent tasks
+delegate|assign one shared interface → designate one owner
+parallel-plan|delay an upstream change → identify work that can continue
+agent-review|replay one claimed test → compare actual evidence
+agent-merge|integrate individually passing branches → retest the shared contract
+context-brief|resume with only the brief → recover constraints and first action
+role-design|simulate disagreement → identify who decides
+consensus|introduce conflicting evidence → revisit the deciding assumption
+agent-budget|exhaust the budget halfway → preserve verified partial results
+agent-recovery|restart after an unknown write outcome → reconcile before repeating
+agent-contract|return an incomplete result → reject missing required fields
+work-queue|expire a claim during work → prevent duplicate completion
+agent-audit|compare claimed edits with actual diff → flag unsupported claims
+autopilot|hit a permission boundary → finish independent authorized tasks
+architect-mode|remove the highest-cost component → identify the lost guarantee
+senior-mode|simulate a downstream outage → specify operational recovery
+startup-mode|cut launch scope again → retain one complete user journey
+production-mode|simulate partial persistence → preserve a recovery path
+teacher-mode|change one input → ask for a prediction before explaining
+swarm-mode|merge overlapping proposals → resolve conflicts against agreed criteria
+rescue-mode|disable optional features → isolate a working baseline
+perfection-mode|repeat the original acceptance checks → stop when criteria hold
+speed-mode|run a focused regression → disclose skipped coverage
+research-mode|find evidence against the leading explanation → update confidence
+maintenance-mode|repeat the maintenance task → measure remaining manual effort
+challenge-mode|construct the smallest failing example → identify the missing assumption
+release-mode|simulate a failed release gate → hold promotion and preserve the previous build

@@ -19,6 +19,8 @@ procedures=table("specialists")
 keys=[l.split()[0] for l in P("catalog/catalog").read_text().splitlines() if not l.startswith("#")]
 assert list(procedures)==keys and len(set(procedures.values()))==342
 assert all(len(t.split(". "))>=3 for t in procedures.values())
+probes=table('probes')
+assert list(probes)==keys and len(set(probes.values()))==342
 playbooks=table('playbooks')
 examples=dict(line.split('|',1) for line in P('examples.txt').read_text().splitlines())
 tasks={}
@@ -45,24 +47,31 @@ for line in P('catalog/catalog').read_text().splitlines():
  steps=procedures[n].split(". ")
  body+="\n\n## Procedure\n\n"+"\n".join(f"{i}. {line.rstrip('.') }." for i,line in enumerate(steps,1))
  if n in deep: body+='\n\n## Additional checks\n\n'+deep[n]
- body+="\n\n## Verification\n\nUse the user's actual input or a minimized copy. Compare the acceptance check with an independent observation. When testing, include a counterexample that should fail. For reviews, cite the affected path or decision. Label unavailable evidence and never claim a simulated outcome as a live result."
  method,recovery,fields,related,tools=playbooks[g].split('|')
- tasks[n]=dict(group=g,action=action,check=check,procedure=steps,example=examples[n],method=method,recovery=recovery,fields=fields.split(','),related=related,tools=tools.split(','))
+ probe,expected=probes[n].split(' → ')
+ assert probe.strip() and expected.strip()
+ tasks[n]=dict(probe=probe,expected=expected,group=g,action=action,check=check,procedure=steps,example=examples[n],method=method,recovery=recovery,fields=fields.split(','),related=related,tools=tools.split(','))
  body+=f"""
 
-## Worked request
+## Boundary check
+
+Use a safe fixture or a reversible example within the requested scope. Establish the ordinary case first. Then **{probe}**. The check should **{expected}**. For advice or review, reason through the example without changing the project. If this case does not fit, choose the closest equivalent and explain the substitution.
+
+Compare the two outcomes using {', '.join(fields.split(','))}. If they disagree with the expected behavior, isolate the first differing step and repeat with only that factor changed. A missing observation stays unverified. Keep hypothetical examples separate from actual results.
+
+## Example request
 
 /{n} {examples[n]}
 
-{method} Record {fields}. Check the result against this condition — {check}.
+{method}
 
 ## Recovery and handoff
 
-{recovery} If the condition above remains unmet, mark /{n} blocked and preserve the failed observation. Resume at the first unverified step. Consider {related} only when the next outcome needs them.
+{recovery} Report the observed result, the evidence needed to reproduce it and any unresolved decision. Resume at the first unverified step. Consider {related} only when the next outcome needs them.
 
 ## Local tools
 
-From the Devstack project root or installed skill directory containing scripts and references, run `python3 scripts/run.py inspect {n} FILE` with a relevant non-secret file. This produces candidate evidence, never a verdict. Consult references/{g}.md from that root. Check available tools with `python3 scripts/run.py tools` before choosing from {tools}. In a text-only chat use the same method and handoff fields above, asking for missing artifacts when required."""
+If the package includes `scripts/run.py`, run `python3 scripts/run.py inspect {n} FILE` from its root on a relevant non-secret file. Treat matches as leads. Otherwise use the project's own checks or request the smallest missing sample."""
  entries[n]=(g,action,body)
  save(base/('devstack-'+n),'devstack-'+n,'Use for /'+n+' in '+g+'. '+action+'.',body)
 assert list(map(len,groups.values()))==[16,14,16,20,20,16,16,12,12,20,18,12,16,16,12,12,14,10,10,12,12,10,12,14]
@@ -86,7 +95,7 @@ router+="""
 
 ## Run a workflow
 
-Each department file contains a worked request, expected result and recovery procedure per command. Use the narrowest matching command. For a chain keep an ordered table of step, status, evidence and next check. Start pending. Preserve a failed attempt as blocked. Resume from that step and require evidence before calling it verified. Preserve a deliberate repeated check. Do not assert the user has granted permissions based on a routing suggestion.
+Each department file contains a sample request, expected result and recovery procedure per command. Use the narrowest matching command. For a chain keep an ordered table of step, status, evidence and next check. Start pending. Preserve a failed attempt as blocked. Resume from that step and require evidence before calling it verified. Preserve a deliberate repeated check. Do not assert the user has granted permissions based on a routing suggestion.
 
 If Python and these files are available use scripts/run.py from the skill root with Python 3.10 or later. Try `python3 scripts/run.py suggest my tests fail randomly` or `python3 scripts/run.py show debug`. Use `start debug fix verify-fix` with a new --state path, then `blocked "reason"` or `verified "observed evidence"` with that same path. These record your assessment and never execute the project. Use status to resume. Do not store secrets. In a chat without execution, perform the workflow directly with the available evidence, label unrun checks, and give the progress table as a portable handoff. No local file access is implied.
 """

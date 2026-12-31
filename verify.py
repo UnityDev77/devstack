@@ -26,10 +26,12 @@ with tempfile.TemporaryDirectory() as temp:
         z.extractall(folder)
     tasks = json.loads((folder / 'scripts/tasks.json').read_text())
     assert len(tasks) == 342
+    assert len({t['probe'] for t in tasks.values()}) == 342
     for name, task in tasks.items():
         local = root / '.agents/skills' / ('devstack-' + name) / 'SKILL.md'
         body = local.read_text().split('\n---\n', 1)[1].strip()
         ref = (folder / 'references' / (task['group'] + '.md')).read_text()
+        assert task['probe'] in body and task['expected'] in body, name
         assert body in ref and task['example'] in body, name
 
     def cli(*args):
