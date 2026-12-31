@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0
+
+- Added six project installation targets, a local Claude Code plugin and standalone Markdown guides.
+- Added offline cross-platform export tests and conflict detection.
+
 ## 1.4.0
 
 - Added a shared file inspector, tool discovery and resumable progress tracking.

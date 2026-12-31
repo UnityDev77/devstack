@@ -62,7 +62,7 @@ for line in P('catalog/catalog').read_text().splitlines():
 
 ## Local tools
 
-From the Devstack project root or extracted ChatGPT bundle, run `python3 scripts/run.py inspect {n} FILE` with a relevant non-secret file. This produces candidate evidence, never a verdict. Consult references/{g}.md from that root. Check available tools with `python3 scripts/run.py tools` before choosing from {tools}. In a text-only chat use the same method and handoff fields above, asking for missing artifacts when required."""
+From the Devstack project root or installed skill directory containing scripts and references, run `python3 scripts/run.py inspect {n} FILE` with a relevant non-secret file. This produces candidate evidence, never a verdict. Consult references/{g}.md from that root. Check available tools with `python3 scripts/run.py tools` before choosing from {tools}. In a text-only chat use the same method and handoff fields above, asking for missing artifacts when required."""
  entries[n]=(g,action,body)
  save(base/('devstack-'+n),'devstack-'+n,'Use for /'+n+' in '+g+'. '+action+'.',body)
 assert list(map(len,groups.values()))==[16,14,16,20,20,16,16,12,12,20,18,12,16,16,12,12,14,10,10,12,12,10,12,14]
@@ -72,7 +72,7 @@ index=[]
 for g,ns in groups.items():
  index.append('references/'+g+'.md — '+' '.join(ns))
  (hub/'references'/(g+'.md')).write_text('\n\n'.join(entries[n][2] for n in ns))
-router="""# Devstack 1.4
+router="""# Devstack 1.5
 Use the user's explicit /name or choose the narrowest matching workflow below for developer requests. Slash names are text shortcuts. Open only the matching department reference and locate the exact heading. Execute the numbered steps. For mixed tasks order by prerequisites and avoid repeating checks. For /dev choose by outcome. For /build execute its own procedure once, using plan and test as supporting checks. Never recursively dispatch the current workflow. For /debug diagnose before /fix. For /review lead with evidence by severity. A review or plan alone does not authorize edits. If asked for a menu show relevant names and example requests.
 
 """+rules+'\n\n'+'\n\n'.join(index)
@@ -108,10 +108,10 @@ for file in (hub/'references').glob('*.md'):
 for name in ('devstack.py','run.py','tasks.json','signals.txt','examples.txt'):
  shutil.copyfile(scripts/name,hub/'scripts'/name)
 save(hub,'devstack','Developer toolkit for coding, debugging, planning, design, games, testing, robotics and releases. Use when asked for Devstack, /dev or a named developer workflow.',router)
-with zipfile.ZipFile('dist/devstack-1.4.0-chatgpt.zip','w',zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile('dist/devstack-1.5.0-chatgpt.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(hub.rglob('*')):
   if p.is_file() and p.suffix in {'.md','.py','.json','.txt'}:z.writestr(zipfile.ZipInfo(p.relative_to(hub).as_posix()),p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
-with zipfile.ZipFile('dist/devstack-1.4.0-chatgpt.zip') as z:
+with zipfile.ZipFile('dist/devstack-1.5.0-chatgpt.zip') as z:
  assert len(z.namelist())==30 and z.testzip() is None
  for n,(g,a,b) in entries.items():
   assert b in z.read('references/'+g+'.md').decode()
@@ -126,4 +126,4 @@ for group,names in groups.items():
   lines.append(f'| `/{name}` | {tasks[name]["action"]}. | {examples[name]} |')
  lines.append('')
 P('GUIDE.md').write_text('\n'.join(lines),encoding='utf-8')
-print('Built',len(tasks),'Codex skills and dist/devstack-1.4.0-chatgpt.zip')
+print('Built',len(tasks),'Codex skills and dist/devstack-1.5.0-chatgpt.zip')

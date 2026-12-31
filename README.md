@@ -6,6 +6,12 @@ Find a workflow for a development task, inspect a file for relevant evidence, or
 
 [Browse all 342 commands](GUIDE.md) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
 
+## Other AI assistants
+
+Run `python3 export.py` to build `dist/devstack-1.5.0-multi-ai.zip`. Extract it separately and open [START.md](START.md). It includes project installers for Claude Code, Cursor, GitHub Copilot, Gemini CLI, OpenCode and Codex, a local Claude plugin, a ChatGPT import ZIP and 24 standalone guides for assistants that accept Markdown. Use one installer per project.
+
+Run `python3 test_exports.py` for file layout, command consistency, CLI and safe reinstall checks. The tests do not contact AI providers.
+
 ## Try it in a minute
 
 From the repository root, use Python 3.10 or newer. On Windows substitute `py -3` for `python3` and enable UTF-8 mode if needed.
@@ -25,7 +31,7 @@ The search should suggest `/flake`. Inspection reports observations and the next
 | Environment | Setup | First request |
 |---|---|---|
 | Codex | Run the build, then open this repository as the project. The generated skills live in `.agents/skills/`. | `$devstack-debug Find out why saving fails on the second attempt.` |
-| ChatGPT with skill uploads | Build locally or use the ChatGPT ZIP from a release. In [Skills](https://chatgpt.com/skills), select Add and upload `dist/devstack-1.4.0-chatgpt.zip` intact. | Select Devstack and ask `/debug Find out why saving fails on the second attempt.` |
+| ChatGPT with skill uploads | Build locally or use the ChatGPT ZIP from a release. In [Skills](https://chatgpt.com/skills), select Add and upload `dist/devstack-1.5.0-chatgpt.zip` intact. | Select Devstack and ask `/debug Find out why saving fails on the second attempt.` |
 | Terminal | Build locally, then use the command finder or runner. | `python3 scripts/run.py show debug` |
 
 The ChatGPT build exposes a single entry called **devstack**. Slash names are prompts interpreted by that entry. In text-only sessions, provide the relevant files or observations. Local Python execution and tool availability depend on the host.

@@ -17,4 +17,5 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python verify.py
+      - run: python test_exports.py
       - run: git diff --exit-code -- GUIDE.md
