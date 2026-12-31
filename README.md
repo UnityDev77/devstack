@@ -1,18 +1,31 @@
 # Devstack
 
-**342 developer workflows · 24 departments · Python 3.10+**
+[![Devstack checks](https://github.com/UnityDev77/devstack/actions/workflows/checks.yml/badge.svg)](https://github.com/UnityDev77/devstack/actions/workflows/checks.yml) · [Downloads](https://github.com/UnityDev77/devstack/releases) · [Setup](START.md) · [342 workflows](GUIDE.md) · [MIT](LICENSE)
 
-Find a workflow for a development task, inspect a file for relevant evidence, or keep a record of what passed and what still needs work. Devstack runs locally with the Python standard library. The same catalog builds a project-scoped Codex skill collection and one ChatGPT skill with 342 shortcuts.
+Give your coding assistant a repeatable way to investigate a bug, review a change or test a release. Each workflow starts with a concrete task and tells you what evidence to look for.
 
-[Browse all 342 commands](GUIDE.md) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
+## Try one workflow
 
-## Other AI assistants
+Open [Testing](GUIDE.md#testing) and find `/flake`. With Devstack enabled, try this prompt.
 
-Run `python3 export.py` to build `dist/devstack-1.5.0-multi-ai.zip`. Extract it separately and open [START.md](START.md). It includes project installers for Claude Code, Cursor, GitHub Copilot, Gemini CLI, OpenCode and Codex, a local Claude plugin, a ChatGPT import ZIP and 24 standalone guides for assistants that accept Markdown. Use one installer per project.
+> Use Devstack /flake. My checkout test passes alone but fails after the discount test. Suggest the smallest experiment that separates leaked state from a timing problem. Tell me what to record.
 
-Run `python3 test_exports.py` for file layout, command consistency, CLI and safe reinstall checks. The tests do not contact AI providers.
+A useful first experiment runs the tests in both orders with the same seed and a fresh fixture for each run. Record the order, seed and first failing assertion. If only one order fails, inspect what the first test leaves behind.
 
-## Try it in a minute
+## Choose your setup
+
+Get the **v1.5.0 multi-AI ZIP** from [Releases](https://github.com/UnityDev77/devstack/releases) and extract it once. Open the folder containing `START.md`.
+
+| Where you work | First step |
+|---|---|
+| ChatGPT or Claude with skill uploads | Upload the matching inner ZIP intact. Enable Devstack and paste the prompt above. |
+| Any chat that accepts text | Paste the relevant section of `chat/Testing.md` before the prompt. No installation required. |
+| Claude Code, Cursor, Copilot, Gemini CLI, OpenCode or Codex | Choose one [project installer](START.md#coding-assistants). Preview the destination with `--preview`. |
+| Terminal or individual Codex skills | Follow the source build below. |
+
+The portable package provides **one entry with 342 shortcuts**. The source build also generates individual Codex skills such as `$devstack-debug`. Choose one setup per project to avoid duplicates.
+
+## Build from source
 
 From the repository root, use Python 3.10 or newer. On Windows substitute `py -3` for `python3` and enable UTF-8 mode if needed.
 
@@ -26,15 +39,7 @@ python3 scripts/run.py inspect python devstack.py
 
 The search should suggest `/flake`. Inspection reports observations and the next check. Only inspect files you are authorized to read. Keep credentials and private material out of reports.
 
-## Pick your environment
-
-| Environment | Setup | First request |
-|---|---|---|
-| Codex | Run the build, then open this repository as the project. The generated skills live in `.agents/skills/`. | `$devstack-debug Find out why saving fails on the second attempt.` |
-| ChatGPT with skill uploads | Build locally or use the ChatGPT ZIP from a release. In [Skills](https://chatgpt.com/skills), select Add and upload `dist/devstack-1.5.0-chatgpt.zip` intact. | Select Devstack and ask `/debug Find out why saving fails on the second attempt.` |
-| Terminal | Build locally, then use the command finder or runner. | `python3 scripts/run.py show debug` |
-
-The ChatGPT build exposes a single entry called **devstack**. Slash names are prompts interpreted by that entry. In text-only sessions, provide the relevant files or observations. Local Python execution and tool availability depend on the host.
+Run `python3 export.py` to generate `dist/devstack-1.5.0-multi-ai.zip`. Extract it before running the installer. The source checkout and the extracted package have different layouts.
 
 ## Track a repair
 
@@ -60,6 +65,10 @@ After observing evidence, use `python3 scripts/run.py verified "your actual obse
 ## What the checks cover
 
 Run `python3 verify.py` to rebuild twice, check routing and test the extracted ChatGPT bundle in a temporary directory. Run `python3 audit.py` for a separate retrieval report. Tests cover package integrity and selected behaviors. They do not establish expert performance on every project or confirm account-wide installation.
+
+Run `python3 test_exports.py` to check all six installer targets, repeat installs and the chat catalog offline.
+
+[Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
 
 ## License
 
