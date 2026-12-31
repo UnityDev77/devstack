@@ -34,3 +34,11 @@ except ValueError as err:assert 'Ambiguous' in str(err)
 else:raise AssertionError('Ambiguous command silently selected')
 print('9 ambiguity, exclusions and typo checks passed')
 assert max(run('project_queries.txt'))<=3
+
+from pathlib import Path
+for row in Path('examples.txt').read_text(encoding='utf8').splitlines():
+    key,query=row.split('|',1)
+    assert lookup(query,d)[:1]==[key],key
+for query,key in [('design the main parts of a planner','architect'),('log who changed a setting','audit-log'),('try onboarding without coaching','usability'),('who changed this function','git-history'),('design a lesson screen','design'),('write tests for a game','test')]:
+    assert lookup(query,d)[:1]==[key],query
+print('All catalog examples and six contrast cases passed')

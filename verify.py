@@ -47,6 +47,15 @@ with tempfile.TemporaryDirectory() as temp:
     for args in [('compare','python','before.py','before.py'),('inspect','python')]:
         error=subprocess.run([sys.executable,'scripts/run.py',*args],cwd=folder,capture_output=True,text=True)
         assert error.returncode==1 and json.loads(error.stdout)['status']=='error'
+    for args in [('unknown',),('show','python','--bad-option')]:
+        err=subprocess.run([sys.executable,'scripts/run.py',*args],cwd=folder,capture_output=True,text=True)
+        assert err.returncode==2 and json.loads(err.stdout)['status']=='error'
+    for value in [[None],[{'name':'debug','status':'verified'}],[{'name':[] }]]:
+        bad=folder/'bad.json'
+        bad.write_text(json.dumps(value))
+        err=subprocess.run([sys.executable,'scripts/run.py','status','--state','bad.json'],cwd=folder,capture_output=True,text=True)
+        assert err.returncode==1 and json.loads(err.stdout)['status']=='error'
+        assert json.loads(bad.read_text())==value
     assert cli('start', 'debug', 'fix')['steps'][0]['status'] == 'pending'
     assert cli('blocked', 'Missing sample')['steps'][0]['status'] == 'blocked'
     assert cli('verified', 'Reproduced with a fixture')['next'] == tasks['fix']

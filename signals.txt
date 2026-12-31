@@ -33,3 +33,6 @@ build|build app,create app,build project,开发应用
 plan|plan only,project roadmap,先规划
 test|write tests,add tests,测试用例
 fix|fix bug,repair defect,修复错误
+architect|design main parts,module boundaries,system architecture
+audit-log|record who changed,audit trail,log who changed
+usability|without coaching,unaided first attempt,usability study

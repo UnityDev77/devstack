@@ -73,8 +73,13 @@ def advance(run,status,evidence):
     if status not in ['blocked','verified'] or not evidence.strip():raise ValueError('Evidence required')
     s['status']=status
     s['history'].append({'status':status,'evidence':evidence.strip()})
+class JsonParser(argparse.ArgumentParser):
+    def error(self,message):
+        print(json.dumps({'status':'error','error':message}))
+        self.exit(2)
+
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=JsonParser(description=__doc__)
     parser.add_argument('mode',choices=['show','inspect','compare','start','blocked','verified','status','tools','suggest'])
     parser.add_argument('args',nargs='*')
     parser.add_argument('--state',type=Path,default=Path('devstack-progress.json'))
@@ -102,7 +107,11 @@ def main():
         if path.is_symlink():raise ValueError('Use a regular state file')
         raw=path.read_bytes()
         run=json.loads(raw)
-        if not isinstance(run,list) or not run or any(s['name'] not in data for s in run):raise ValueError('Invalid state')
+        if not isinstance(run,list) or not run or any(
+            not isinstance(s,dict) or not isinstance(s.get('name'),str) or s['name'] not in data
+            or s.get('status') not in ('pending','blocked','verified')
+            or not isinstance(s.get('history'),list) for s in run):
+            raise ValueError('Invalid state')
         if mode!='status':
             advance(run,mode,' '.join(args))
             tmp=path.with_name(path.name+'.new')

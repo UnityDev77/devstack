@@ -26,3 +26,5 @@ merge-conflict|Compare both branches to their common ancestor. Rebuild the desir
 accessibility|Open a dialog using only the keyboard. Traverse controls in both directions, dismiss it and verify that focus returns to the opener or its logical successor.
 i18n|Exercise zero, one and many using locale-aware plural selection. Check bidirectional labels containing a filename or number. Preserve logical keyboard order.
 backup|Restore to a separate target and compare schema version, record counts and representative cross-table references. A readable archive alone is insufficient.
+audit-log|For a settings change, compare one allowed and one denied action. Record actor ID, target ID, time, outcome and correlation ID. Test with a synthetic marker and verify it never appears in the log. Distinguish runtime events from Git authorship.
+usability|Give a participant an outcome without naming a control. Record first click, time to completion, wrong turns and assistance. Separate observations from interpretations. If no participant is available, label the walkthrough as a prediction and leave completion rates unknown.
