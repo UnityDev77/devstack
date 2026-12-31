@@ -1,5 +1,9 @@
 # Devstack 1.5 • Choose your assistant
 
+**Start in the folder containing `install.py`, `skill/` and `chat/`.** If you see `build.py` instead, you have the source. Run `python3 export.py` with Python 3.10+ and extract the multi-AI ZIP from `dist/`. On Windows use `py -3` in place of `python3`.
+
+[Chat with a guide](#chat-assistants-with-file-support) · [Claude](#claude-chat) · [ChatGPT](#chatgpt) · [Coding assistants](#coding-assistants) · [All commands](GUIDE.md)
+
 One entry named **devstack** routes 342 workflows. Use the normal chat box and name the workflow in your prompt. This package makes no network calls and contains no model or API key.
 
 ## Chat assistants with file support
@@ -38,6 +42,15 @@ Open a fresh project session. Ask “Use Devstack /review to check this change. 
 ## Smoke test
 
 Run `python3 skill/devstack/scripts/run.py suggest tests fail randomly` from the extracted package. The leading suggestion should be flake. To check a live host, ask it to read the Devstack Testing reference and give the /flake acceptance check. It should mention reproducing the saved order and seed. A correct lookup alone does not demonstrate a completed debugging task.
+
+## Troubleshooting
+
+| Symptom | What to check |
+|---|---|
+| Missing skill folder | Extract the entire multi-AI ZIP. Keep `install.py` beside `skill/`. |
+| Existing Devstack differs | Compare your installed folder with `skill/devstack`. Back up local edits before replacing anything. |
+| No commands appear | Reopen the target project in a fresh session. Try “Use Devstack /debug” as ordinary text. If discovery fails, attach `chat/Debugging.md`. |
+| Chat rejects the ZIP | Check the assistant name on the inner ZIP and whether your account allows skill uploads. You can always paste a guide section. |
 
 ## Boundaries
 
