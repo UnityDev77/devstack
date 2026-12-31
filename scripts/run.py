@@ -49,6 +49,20 @@ def inspect_file(path,task):
     terms=set(re.findall('[a-z]{4,}',task['action'].lower()+' '+task['check'].lower()))-set('with then this when their before after each that from'.split())
     result['candidate_lines']=[i for i,line in enumerate(text.splitlines(),1) if terms.intersection(re.findall('[a-z]{4,}',line.lower()))][:10]
     return result
+def compare_files(before,after,task):
+    """Compare observable counters only. No source lines or file contents in output."""
+    left,right=Path(before),Path(after)
+    if left.samefile(right):
+        raise ValueError('Choose two separate snapshots')
+    if left.suffix != right.suffix:
+        raise ValueError('Compare files of the same type')
+    a,b=(inspect_file(path,task) for path in (left,right))
+    delta={k:b[k]-v for k,v in a.items() if type(v) is int and type(b.get(k)) is int and v!=b[k]}
+    return dict(before=a,after=b,counter_changes=delta,
+                interpretation='Counts alone cannot establish a behavior change.',
+                boundary_test=task['probe'],expected=task['expected'],
+                next_check=task['check'],on_failure=task['recovery'],status='unverified')
+
 def steps(names,data):
     names=[k.removeprefix('/') for k in names]
     if not names or any(k not in data for k in names):raise ValueError('Missing or unknown step')
@@ -61,7 +75,7 @@ def advance(run,status,evidence):
     s['history'].append({'status':status,'evidence':evidence.strip()})
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=['show','inspect','start','blocked','verified','status','tools','suggest'])
+    parser.add_argument('mode',choices=['show','inspect','compare','start','blocked','verified','status','tools','suggest'])
     parser.add_argument('args',nargs='*')
     parser.add_argument('--state',type=Path,default=Path('devstack-progress.json'))
     opts=parser.parse_args()
@@ -72,11 +86,14 @@ def main():
     if mode=='suggest':
         import devstack
         return devstack.lookup(' '.join(args),devstack.catalog())
-    if mode in ['show','inspect']:
+    if mode in ['show','inspect','compare']:
+        if len(args)!={'show':1,'inspect':2,'compare':3}[mode]:
+            raise ValueError('Expected '+dict(show='SKILL',inspect='SKILL FILE',compare='SKILL BEFORE AFTER')[mode])
         key=args[0].removeprefix('/')
         task=data[key]
         if mode=='show':return task
-        return dict(observation=inspect_file(args[1],task),next_check=task['check'],on_failure=task['recovery'],status='unverified')
+        if mode=='compare':return compare_files(args[1],args[2],task)
+        return dict(boundary_test=task['probe'],expected=task['expected'],observation=inspect_file(args[1],task),next_check=task['check'],on_failure=task['recovery'],status='unverified')
     path=opts.state
     if mode=='start':
         run=steps(args,data)
@@ -96,4 +113,6 @@ def main():
     return {'steps':run,'next':data[current['name']] if current else None}
 if __name__=='__main__':
     try:print(json.dumps(main(),indent=2,ensure_ascii=False))
-    except (OSError,KeyError,IndexError,ValueError,SyntaxError,zipfile.BadZipFile,sqlite3.Error) as e:sys.exit('Check inputs: '+str(e))
+    except (OSError,KeyError,IndexError,ValueError,SyntaxError,zipfile.BadZipFile,sqlite3.Error) as e:
+        print(json.dumps({'status':'error','error':str(e)},ensure_ascii=False))
+        sys.exit(1)

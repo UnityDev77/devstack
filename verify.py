@@ -39,6 +39,14 @@ with tempfile.TemporaryDirectory() as temp:
 
     assert cli('suggest', 'tests fail randomly')[0] == 'flake'
     assert cli('inspect', 'python', 'scripts/run.py')['observation']['functions'] > 0
+    (folder/'before.py').write_text('x = 0\n')
+    (folder/'after.py').write_text('def f(): return 1\n')
+    diff=cli('compare','/python','before.py','after.py')
+    assert diff['counter_changes']['functions']==1 and diff['status']=='unverified'
+    assert diff['expected']==tasks['python']['expected']
+    for args in [('compare','python','before.py','before.py'),('inspect','python')]:
+        error=subprocess.run([sys.executable,'scripts/run.py',*args],cwd=folder,capture_output=True,text=True)
+        assert error.returncode==1 and json.loads(error.stdout)['status']=='error'
     assert cli('start', 'debug', 'fix')['steps'][0]['status'] == 'pending'
     assert cli('blocked', 'Missing sample')['steps'][0]['status'] == 'blocked'
     assert cli('verified', 'Reproduced with a fixture')['next'] == tasks['fix']

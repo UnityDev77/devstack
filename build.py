@@ -57,7 +57,14 @@ for line in P('catalog/catalog').read_text().splitlines():
 
 Use a safe fixture or a reversible example within the requested scope. Establish the ordinary case first. Then **{probe}**. The check should **{expected}**. For advice or review, reason through the example without changing the project. If this case does not fit, choose the closest equivalent and explain the substitution.
 
-Compare the two outcomes using {', '.join(fields.split(','))}. If they disagree with the expected behavior, isolate the first differing step and repeat with only that factor changed. A missing observation stays unverified. Keep hypothetical examples separate from actual results.
+Use {', '.join(fields.split(','))} as evidence. Predict the outcome before inspecting the result.
+
+- If the ordinary case fails, isolate that failure before attributing anything to the boundary.
+- If only the boundary fails, minimize the difference and repeat both cases after the change.
+- If both pass, identify an observation that would have disproved the result. For a test, confirm it detects a known failure in an isolated fixture when feasible.
+- If evidence is missing, state the smallest missing observation. Separate predictions from findings.
+
+For a short answer, report the decision, the strongest supporting observation and any remaining uncertainty. Include the full comparison when results conflict.
 
 ## Example request
 
@@ -71,7 +78,7 @@ Compare the two outcomes using {', '.join(fields.split(','))}. If they disagree 
 
 ## Local tools
 
-If the package includes `scripts/run.py`, run `python3 scripts/run.py inspect {n} FILE` from its root on a relevant non-secret file. Treat matches as leads. Otherwise use the project's own checks or request the smallest missing sample."""
+If the package includes `scripts/run.py`, run `python3 scripts/run.py inspect {n} FILE` from its root on a relevant non-secret file. For two same-type snapshots use `python3 scripts/run.py compare {n} BEFORE AFTER`. Treat matches and count changes as leads. Verify the actual outcome separately. Otherwise use the project's own checks or request the smallest missing sample."""
  entries[n]=(g,action,body)
  save(base/('devstack-'+n),'devstack-'+n,'Use for /'+n+' in '+g+'. '+action+'.',body)
 assert list(map(len,groups.values()))==[16,14,16,20,20,16,16,12,12,20,18,12,16,16,12,12,14,10,10,12,12,10,12,14]
