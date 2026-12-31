@@ -1,0 +1,28 @@
+memory-leak|Warm the screen once. Open and close it ten times and inspect the retaining path of a closed instance. A one-time cache increase alone is inconclusive.
+fetch|Resolve request B before A, then reject A on a second run. Check that neither an old error nor an old finally block changes B's UI.
+frontend-build|Compare a failed asset URL with the deployed base and emitted manifest. A 200 response containing fallback HTML still means the script failed.
+responsive|Find the first overflowing ancestor. Compare intrinsic child width with available space before changing breakpoints. Preserve scrolling for intentional horizontal lists.
+game-feel|Log input time, first movement tick and first visible frame separately. If the input is sampled promptly, check animation delay before raising movement speed.
+game-physics|Compare travel per tick with obstacle thickness. Sweep the segment from previous to current position and resolve the earliest hit, including diagonal corners.
+multiplayer|Log last acknowledged input and snapshot sequence. Discard pre-reconnect packets before replaying pending inputs. Compare authoritative and displayed position.
+progression|Cross a reward threshold and reconnect before the acknowledgment. Replay the claim against a stable player and milestone identity. Count balance changes separately from popups.
+vbot|Record where each request originates and which interface is bound. A service marked ready does not prove reachability. Keep diagnostics read-only and omit pairing codes.
+pose-detection|Replay left only, right only, both and neither. Mirror the display independently from landmark data. Test a missing shoulder and reset the hold timer on stale samples.
+local-llm|Test short and long contexts at the same output length. Record resident memory and swap. If the model fits only at short context, report that limit explicitly.
+flake|Save seed, worker count and test order. Compare isolated, serial and parallel runs. A retry passing is evidence of variability, not resolution.
+race-condition|Pause two writers immediately after the same read. Release both and check the final value. Replace timing sleeps with a barrier so the failure is repeatable.
+idempotency|Test identical keys with identical payloads, changed payloads and different callers. Simulate a crash after commit and before response. Count durable effects.
+git-history|Inspect rename history and whitespace-only changes. Compare the parent revision to separate the introduction of behavior from later formatting. Label inferred motivation.
+code-explain|Pick one concrete input and track each changed variable. Pause at the first branch and show how a second input takes the other path. Explain unfamiliar syntax where it first appears.
+db-migrate|Check the oldest running reader against new records. Add a nullable field first, backfill in restartable batches and verify coverage before tightening constraints.
+startup|Place marks at process launch, first paint and first successful interaction. Compare cold and warm runs. Deferred work that blocks the first tap still counts.
+network-debug|Compare the exact origin, host and port from the failing client. A refusal and a timeout suggest different checks. Confirm the service listener before changing routing.
+forms|Submit a valid draft into a simulated server error. Keep non-sensitive values and selection, announce the error and make retry possible without a second concurrent submission.
+anti-slop|Remove decorative sections one at a time. Replace repeated marketing claims with real task data. Preserve deliberate brand choices and test whether the primary action is easier to find.
+game-loop|Trace two consecutive rounds. Record what the player learns, what changes on the next attempt and whether they can try a different strategy without grinding.
+pagination|Seed equal sort values at a page boundary. Add a row between fetches. Compare the union of returned IDs against the documented snapshot or live-feed contract.
+rollback|Check data written after deployment against the previous reader. If incompatible, stop and propose a forward repair. Do not silently discard newer writes.
+merge-conflict|Compare both branches to their common ancestor. Rebuild the desired behavior independently of the conflict markers and verify both original use cases.
+accessibility|Open a dialog using only the keyboard. Traverse controls in both directions, dismiss it and verify that focus returns to the opener or its logical successor.
+i18n|Exercise zero, one and many using locale-aware plural selection. Check bidirectional labels containing a filename or number. Preserve logical keyboard order.
+backup|Restore to a separate target and compare schema version, record counts and representative cross-table references. A readable archive alone is insufficient.

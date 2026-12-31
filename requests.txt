@@ -1,0 +1,30 @@
+memory-leak|Memory keeps growing every time I reopen the editor
+fetch|Old search results replace the newest ones
+frontend-build|The production app is blank under a subfolder
+responsive|The sidebar overlaps the save button on my phone
+game-feel|Jumping feels sluggish
+game-physics|Bullets pass through walls
+multiplayer|Players teleport after reconnecting
+progression|I got the level reward twice
+vbot|VBot says running but localhost refuses the connection
+pose-detection|The robot mixes up left and right hands
+local-llm|Run a small language model offline on my device
+debug|It stopped working yesterday
+flake|The tests fail randomly in CI
+race-condition|Two threads sometimes update the same value
+idempotency|Retrying a request creates duplicate orders
+git-history|Who changed this function and why
+polish|Make this UI look more professional
+code-explain|Walk me through this function line by line
+db-migrate|Change a database column without downtime
+startup|The app takes forever to launch
+network-debug|Why does the connection time out
+forms|The form loses my input when submit fails
+anti-slop|This looks too AI generated
+accessibility|I can't navigate the dialog using the keyboard
+game-loop|What keeps players coming back for another round
+backup|How do I verify that my backup restores
+pagination|Records repeat across pages
+rollback|Go back to the previous deployment
+i18n|Support Arabic and plural translations
+merge-conflict|Resolve conflicting changes after a merge

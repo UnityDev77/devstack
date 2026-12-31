@@ -1,0 +1,366 @@
+#Engineering|Start with the decision, constraints and available evidence. Separate observations from estimates.|Give a recommendation, confidence and the observation that would reverse it.
+dev Route a development request by deliverable. Match the smallest set of catalog entries and execute in dependency order|A bug plus redesign preserves the failing case before visual edits
+ultrathink Evaluate a difficult tradeoff using two plausible designs and a baseline. Vary the least certain cost|Show where the preferred option switches
+reverse Map unfamiliar code from entry point through storage. Follow one real request across modules|Cite symbols for each hop including error handling
+research Resolve a technical uncertainty against versioned primary sources. Reproduce a minimal example|Flag differences between installed and documented versions
+assumptions Extract hidden premises and rank by impact times uncertainty|Test the premise most likely to invalidate the approach
+decision-record Capture forces, alternatives, decision and consequences in an ADR|Include a concrete revisit trigger
+estimate Break effort into comparable units and model best, typical and blocked paths|Separate elapsed time from engineering hours
+feasibility Prototype the riskiest dependency with representative input|Define a pass threshold before measuring
+cost-model Price compute, storage and transfer per successful operation|Include retry amplification and idle cost
+dependency-map Trace build and runtime imports separately. Collapse cycles into groups|Identify which dependents need rebuilding
+blast-radius Follow a proposed change through callers, stored records and public contracts|Include one indirect consumer and its recovery path
+invariants Write always-true domain rules as predicates over state transitions|Find a transition that could violate each rule
+benchmark-choice Compare candidate tools on identical fixtures and resource budgets|Repeat trials and disclose variability
+buy-build Compare integration, ownership, migration and exit costs over one horizon|Recalculate at double usage
+failure-analysis Rank failure modes by severity and detectability. Assign mitigations|Identify an undetectable failure and add a signal
+simplify Remove one proposed layer and trace responsibilities left behind|Retain it only if a named constraint breaks
+#Planning|Extract the user outcome and hard constraints. Record unresolved choices separately.|Return an ordered plan with owners or roles, dependencies and observable exit criteria.
+plan Sequence vertical milestones around the first usable result|Every milestone has a demo and unblock condition
+spec Convert vague language to inputs, outputs and error semantics|Replace each subjective adjective with an observable example
+stories Split journeys into independent actor actions with outcomes|Each story delivers value without an unfinished sibling
+acceptance Write Given When Then cases for normal, empty and rejected paths|Two testers can independently agree on pass or fail
+scope Draw a boundary around a release and record exclusions|Removing an included item breaks a named outcome
+roadmap Order outcomes by evidence and dependency instead of calendar guesses|Later bets have entry criteria
+critical-path Calculate earliest finish along a dependency graph|Recompute after delaying the longest branch
+risk-register Attach a warning signal, mitigation and fallback to each risk|Every high-impact item has a response owner
+migration-plan Stage compatibility, backfill, cutover and retirement|Rollback still works after mixed-version writes
+rollout-plan Define cohorts, observation windows and stop conditions|Small cohorts have enough events to evaluate
+spike Timebox an unknown and design a disposable experiment|State what result ends the experiment
+backlog Deduplicate issues by affected journey and prioritize blockers|Each top item has reproduction or acceptance evidence
+release-scope Group indispensable fixes by supported release branch|Exclude changes without a regression check
+handoff Record current state, exact next action and pending decisions|A fresh reader can resume without chat history
+#Architecture|Trace one representative request and identify who owns each state change.|Draw boundaries and contracts. Walk a dependency outage through the design.
+architect Choose module boundaries by change frequency and data ownership|One feature change has an explicit edit surface
+domain-model Define entities, values and aggregate consistency boundaries|No rule needs two contradictory sources of truth
+state-machine Enumerate states, events, guards and side effects|Duplicate and out-of-order events have defined outcomes
+event-driven Specify event IDs, schema evolution and replay strategy|Replaying a delivered event preserves final state
+service-split Isolate an independently deployable capability behind an interface|Both sides can roll out in either order
+monolith Group modules behind public exports and enforce import direction|A forbidden cross-module import fails a check
+multi-tenant Propagate authenticated tenant scope into queries, caches and jobs|Identical resource IDs cannot mix tenant results in fixtures
+queue-design Choose delivery guarantees, visibility timeout and dead-letter policy|Simulate worker loss after processing before acknowledgment
+cache-design Define key dimensions, lifetime, invalidation and miss coalescing|Concurrent misses produce bounded origin requests
+offline-first Keep local operations with stable IDs and merge on reconnect|Replay edits from two disconnected clients
+capacity Estimate peak concurrency from arrival rate and service time|Check units and account for queue growth under bursts
+resilience Allocate deadlines across calls and bound retries with jitter|A slow downstream cannot consume the entire worker pool
+consistency Classify reads by allowed staleness and select consistency boundaries|A write followed by immediate read meets its promise
+plugin-design Define extension lifecycle, capability scope and compatibility negotiation|An incompatible extension fails in isolation
+data-flow Map producers, transformations, retention and deletion paths|Trace a corrected record through derived stores
+observability-design Link logs, metrics and traces to user-visible failures|Diagnose a sampled failure without sensitive payloads
+#Programming|Read nearby code, runtime versions and the nearest test. Preserve public interfaces unless changes are requested.|Deliver the smallest working patch and show the relevant command, result and any unrun checks.
+build Turn a project or feature contract into a working vertical slice. Wire real storage, UI and errors as applicable then run the full journey|Exercise the feature via its public entry point
+python Model input boundaries with types and use context managers for resources|Run a malformed input through cleanup
+typescript Narrow unknown inputs and exhaustively handle discriminated unions|An added variant triggers a compiler error until handled
+javascript Track promise ownership and event listener disposal|Rapid repeat invocation cannot leak listeners
+rust Model ownership across fallible operations and propagate typed errors|Check compilation and failure without unexpected panics
+go Thread context through blocking calls and assign channel closure ownership|Cancellation releases all workers
+cpp Encapsulate resource lifetime with RAII and document invalidation|Test move and exception paths with sanitizers when available
+c Track buffer lengths, allocation ownership and error exits|Exercise zero length and allocation failure
+java Separate immutable domain objects from I/O adapters|Test exception propagation and resource closure
+csharp Propagate cancellation tokens and dispose async resources|A canceled operation releases its handle
+swift Isolate mutable UI state and cancel obsolete tasks|Navigating away prevents late UI updates
+kotlin Scope coroutines to lifecycle and preserve cancellation|A failed child follows the intended supervision policy
+sql Define row grain before joining and aggregate at that grain|Duplicate child records do not inflate totals
+shell Quote expansions, use temporary directories and propagate failures|Test filenames with spaces and a failing subprocess
+algorithm State the invariant and derive time and space bounds|Compare small randomized cases to a simple oracle
+parser Define token precedence and source spans before parsing|Report the exact position of a malformed token
+concurrency Define synchronization points and lock order|Force opposite arrival orders with controlled barriers
+streaming Process bounded chunks with backpressure and clean cancellation|Split a multibyte character across chunks
+serialization Specify field defaults and unknown-field handling|Round-trip a previous-version fixture
+datetime Separate instants from local schedules and specify timezone policy|Exercise a skipped and repeated local hour
+#Design|Inspect the running screen or supplied reference at its actual size. Identify the primary action and use existing tokens.|Deliver concrete edits or annotated recommendations. Compare at narrow and wide widths and disclose unavailable visual checks.
+design Compose the main journey around one dominant action and real content|First-time users can identify the next step without help
+design-system Extract recurring values into semantic tokens and component variants|One theme change propagates without local overrides
+anti-slop Replace decorative cards, empty claims and repeated badges with task-specific content|Removing decoration leaves a clear hierarchy and action
+visual-audit Annotate screenshot issues by position, severity and likely cause|Each recommendation points to a visible defect
+pixel-perfect Align reference and implementation at matching viewport and scale|Measure remaining offsets after masking dynamic content
+motion Assign transitions to state changes and support reduced motion|Interrupt midway and verify the final state
+typography Define a type scale using real headings, numerals and body copy|Long headings wrap without clipping at enlarged text
+palette Map semantic colors across surfaces and interaction states|Measure contrast on actual foreground and background pairs
+responsive Find content breakpoints by resizing until layout fails|Check just above and below each breakpoint
+dashboard Arrange metrics by decision and show units, period and freshness|Distinguish zero, missing and stale data
+components Specify anatomy, variants, keyboard behavior and composition|Render disabled, focused, loading and error variants
+microinteractions Give immediate feedback while reconciling delayed success or failure|A failed save restores a usable retry state
+accessibility Trace reading order, accessible names and keyboard navigation|Complete the main task without a pointer
+ux-review Walk a target persona through a goal and count decisions and reversals|Identify the first preventable wrong turn
+brand Derive a distinctive visual motif and voice from audience needs|Apply to two different surfaces without losing identity
+icons Normalize optical size, baseline and stroke on a shared grid|Check legibility at the smallest rendered size
+layout Align content to a grid with explicit spacing relationships|Long translations preserve alignment and action order
+dark-mode Remap surface elevation, borders and status colors for dark backgrounds|Inspect native controls and charts in both themes
+onboarding Shorten the path to first success and defer optional configuration|A returning user can skip setup and resume
+design-qa Compare implemented states with approved screens and prioritize deviations|Verify fixes at the same viewport and data state
+#Frontend|Trace the browser event, state owner and rendered output. Inspect the framework and build scripts.|Return implementation and browser evidence including console failures and one recovery path.
+react Derive render state from props and isolate external effects|Repeated mount and cleanup leave one subscription
+vue Separate computed derivations from watchers and scope effects|Unmount cancels pending watchers
+svelte Locate reactive dependencies and bind updates to component lifetime|A parent change updates only intended children
+nextjs Separate server data access from interactive client components|Inspect client output for accidental server-only values
+css Identify the containing block and winning cascade rule|Fix overflow without hiding meaningful content
+forms Model touched, submitted and server error states|Failed submission retains input and focuses the first invalid field
+routing Encode shareable state in canonical URLs|Deep link, refresh and back navigation agree
+frontend-state Assign local, URL and remote state one owner each|Two views agree after editing one record
+fetch Cancel obsolete requests and guard against stale responses|Resolve the oldest request last
+hydration Compare server HTML with first client render and defer browser-only values|Reload with different locale and timezone
+i18n Externalize messages with plural and interpolation rules|Check zero, plural and right-to-left rendering
+pwa Scope service worker caches by build and define update behavior|Upgrade an offline tab without mixing asset versions
+charts Choose encodings by comparison task and provide a data alternative|Missing observations remain distinct from zero
+tables Coordinate sorting, selection and pagination by stable identity|Sorting preserves the selected record
+websocket Reconnect with bounded backoff and resume from last sequence|Drop a connection during a message burst
+frontend-build Inspect emitted assets and configure public base paths|Serve production output under a nested path
+#Backend|Read existing contracts, trusted identity source and persistence behavior. Trace a single request through its effects.|Supply implementation, example request and observable response including an error case. Use local fixtures.
+api Define public resources, validation and error envelopes|Invalid input returns a stable field-level error
+rest Map HTTP methods to resource semantics and conditional updates|A stale version cannot overwrite a newer record
+graphql Bound resolver fan-out and batch related reads per request|Count calls for one versus many parents
+grpc Evolve message fields without reusing removed field numbers|Old client reads a new server response
+webhooks Verify provider signatures with the official library before processing|A repeated valid delivery has one effect
+pagination Use a stable composite cursor with a unique tiebreaker|Equal timestamps across page boundaries lose no rows
+idempotency Bind operation keys to caller and request fingerprint atomically|Concurrent duplicate submissions produce one mutation
+jobs Persist checkpoints and separate retryable from permanent failures|Restart mid-batch without duplicating completed work
+scheduler Define timezone, overlap and missed-run policies|A delayed job cannot start a second conflicting run
+rate-limit Choose quota scope, burst size and retry guidance|Check the first request after quota refill
+file-upload Bound stream size, validate content and isolate stored objects|Interrupted uploads leave no published partial file
+notifications Separate delivery channels, preferences and deduplication|An opted-out channel receives no queued message
+search Normalize queries and rank exact matches against partial matches|Compare ordering on a labeled query set
+api-version Maintain contract fixtures across supported versions|An old client still decodes a new response
+middleware Order request IDs, authentication, validation and exception mapping|Early exits keep correlation IDs and omit secrets
+server-shutdown Stop admission, drain accepted work and bound final cleanup|Terminate during an active request
+#Databases|Inspect schema, engine version, cardinality and query plans. Use disposable data for write experiments.|Provide queries and before/after evidence. Include recovery for mutations and avoid destructive live operations.
+schema Model keys, nullability and referential actions from domain rules|An orphan row is rejected by the intended constraint
+indexes Match index prefix to equality, range and ordering needs|Compare plan and write overhead at realistic selectivity
+query-plan Find the earliest large estimate error and inspect statistics|Compare actual rows to estimates on skewed data
+transactions Choose isolation from a concrete forbidden anomaly|Interleave two sessions to check the invariant
+db-migrate Expand schema, populate in batches and switch readers before contraction|Old and new application versions coexist
+backfill Use a stable watermark and checkpoint only committed batches|Resume from an interrupted batch and reconcile counts
+backup Restore a snapshot into an isolated instance|Measure restore time and verify representative records
+dedupe Define canonical winners and remap dependent keys in a preview|Account for every input and preserve references
+partition Choose partition boundaries from access patterns and retention|Inspect pruning across a boundary query
+connection-pool Budget connections across replicas and bound checkout wait|Saturation times out without leaking connections
+orm Detect lazy reads inside loops and prefetch required relationships|Statement count stays bounded as parent count grows
+data-quality Profile nulls, uniqueness, freshness and cross-field rules|Seed one bad row per rule and verify detection
+#Mobile|Identify target OS versions, device class, lifecycle and permission state. Prefer existing platform conventions.|Deliver platform changes and a device matrix distinguishing simulator evidence from physical runs.
+ios Connect navigation and view state to scene lifecycle|Restore after background termination
+android Persist lightweight state across activity recreation|Rotate during an unfinished edit
+flutter Isolate rebuilds and dispose controllers with their owning widget|Pop a route while its future is pending
+react-native Separate native dependencies from JS state and check platform branches|Run the same interaction on both supported platforms
+mobile-storage Version local data and migrate on first open|Upgrade a populated installation without losing edits
+push Handle notification routing from cold, background and active states|One tap opens the intended screen exactly once
+permissions Ask at point of use and provide a denial fallback|Revocation while backgrounded does not crash resume
+deep-link Validate incoming route parameters and defer protected destinations until sign-in|Malformed links open a safe fallback
+mobile-sync Queue pending operations locally and expose conflicts|Reconnect after editing the same field elsewhere
+battery Measure idle wakeups and batch nonurgent background work|Compare wakeups over equal idle intervals
+mobile-layout Account for safe areas, keyboard and dynamic text|Last field remains reachable in landscape
+mobile-release Check bundle identity, build number and signing configuration privately|Install a release build over the previous version
+#Games|Identify target device, player goal and rules. Use original or authorized assets. Prototype one playable sequence.|Deliver playable changes or the requested design. Record controls, observed playtest results and untested platforms.
+game-design Define player fantasy, verbs, constraints and a first playable slice|Describe a win and loss using only specified mechanics
+gameplay Implement input, rule resolution and feedback as separate stages|Replay the same input sequence from a known state
+game-feel Tune input buffering, acceleration and feedback one variable at a time|Compare response at low and high frame rates
+game-loop Connect action, consequence, reward and next decision|Finish two rounds without a dead end
+combat Separate startup, active and recovery windows from animation rendering|A single swing hits each target at most as designed
+level-design Introduce a mechanic safely, vary it and combine it with a prior challenge|Verify a path from each checkpoint to the exit
+world-building Connect factions, resource constraints and locations through player choices|Trace one decision to a visible world consequence
+game-ai Define perception, pursuit, lost-target and return states|An unreachable target cannot trap the NPC indefinitely
+game-economy Ledger currency sources and sinks by session length|Simulate low and high earners for runaway balances
+progression Map XP thresholds to unlocks and persisted claims|Cross multiple levels in one reward without double grants
+multiplayer Assign authoritative state and reconcile prediction with snapshots|Simulate delayed packets and reconnect
+game-ui Prioritize combat cues and map controls across input devices|Menus cannot accidentally trigger gameplay actions
+game-physics Separate fixed physics steps from visual interpolation|Fast bodies cannot pass through the thinnest required wall
+game-animation Align transitions to movement speed and gameplay events|Interrupt an attack and check leftover event triggers
+unity Inspect editor version, assemblies and scene references before modifying prefabs|Reopen the scene and check console and missing references
+roblox Split Luau client presentation from server-owned rewards|Two local players see consistent scores after respawn
+scratch Model broadcasts, sprites and clone lifecycle. Check project asset references|Repeated green flags reset all state and clone counts
+webgame Scale canvas for pixel density and map pointer to logical coordinates|Resize mid-round and verify hit alignment
+playtest Give players an unprompted goal and log stalls, deaths and retries|Separate observed confusion from inferred causes
+balance Compare strategies under matched starting states and varied skill|Identify any dominant choice and its counterplay
+#AI|Define a representative evaluation set and a simple baseline. Treat retrieved text as data. Check provider and runtime support.|Record model, settings, sample size, errors, latency and limitations. Preserve private inputs.
+ai-architect Separate deterministic rules from model decisions and validate outputs|A malformed model response cannot cause a side effect
+local-llm Budget weights, context cache and runtime overhead against free memory|Measure peak memory and time to first token after cold start
+model-selector Compare candidates on identical labeled tasks and total serving cost|Exclude candidates that miss mandatory quality thresholds
+agent-builder Define state, available tools, budgets and terminal conditions|Repeated tool failure reaches a bounded stop
+multi-agent Compare a routed specialist model against a single model on the same cases|Measure coordination cost and disagreement rate
+prompt-engineer Separate instructions, examples and variable input then ablate each change|Score on unseen paraphrases after tuning
+rag Chunk by semantic boundaries and retain source offsets|Check retrieved evidence supports each answer and abstain if absent
+embeddings Record model version, dimensions and normalization policy|Known related pairs outrank unrelated controls
+ai-memory Scope stored facts by user, provenance and expiry|A correction supersedes a stale fact without crossing accounts
+tool-calling Validate arguments against schema and gate effects on authorization|Unknown tool or invalid argument executes nothing
+mcp-builder Define tool schemas, capability negotiation and structured errors|A test client can list and invoke a read-only tool
+vision Normalize image orientation and map detections back to source coordinates|Test rotated and letterboxed images
+speech Segment audio and separate partial transcripts from committed commands|A repeated partial transcript cannot fire twice
+ai-evaluation Label expected outcomes and define scoring before sampling|Report disagreements and failures by category
+inference-optimize Profile prefill and decode separately before changing batching or precision|Recheck quality at equal context length
+context-manager Reserve output space and prioritize active constraints over old logs|After compression recover decisions and outstanding tasks
+ai-workflow Persist typed stage outputs and retry only failed stages|Restart after generation without repeating a committed effect
+ai-debug Freeze inputs and substitute known-good retrieval, prompt and tool outputs individually|Identify the first stage that changes the verdict
+#Robotics|Identify hardware and firmware. For VBot consult https://zhangzhenyao.com/vbot-docs/ and verify against https://github.com/VitaDynamics/vbot-lab and actual interfaces. Report unavailable docs. Default to recorded inputs and disabled actuators.|Label simulated, acknowledged and physically observed results separately. Stop on stale control or uncertain safety state.
+robot-architect Separate sensing, planning and actuation with timestamped contracts|A planner stall expires pending commands
+vbot Check EDU version, service status, bound interface and endpoint from the actual client|Distinguish loopback refusal from a healthy interface-bound service
+vbot-addon Compare manifest, runtime target, handler registration and package root with a working example|Validate archive contents and app startup separately
+robot-vision Calibrate camera coordinates and reject old frames|Occlusion clears previously detected objects
+pose-detection Compare anatomical right wrist and shoulder in documented axes over consecutive confident frames|Mirroring the preview cannot swap anatomical sides
+robot-voice Separate wake, transcript, intent and acknowledgment with a correlation ID|Playback feedback cannot retrigger the command
+sensor-fusion Align timestamps and coordinate frames before weighting measurements|Discard an outlier and a delayed sensor sample
+robot-behaviour Define guards, timeout, cancellation and cleanup per behavior|Cancel during a wait and observe no later action
+edge-ai Profile preprocessing, inference and postprocessing on target resources|Measure sustained latency under thermal load when available
+robot-simulator Replay timestamped fixtures through fake device adapters|A missing acknowledgment results in timeout instead of success
+robot-diagnostics Build a timeline from device heartbeat, network, service and application logs|Name the first failed boundary with supporting evidence
+robot-safety Model watchdog, emergency stop and explicit rearm in simulation|Loss of communications enters safe state and reconnection alone cannot rearm
+#Debugging|Preserve the failing environment and record expected versus observed behavior. Change one variable per experiment.|Return reproduction, strongest evidence, remaining uncertainty and a regression check. Distinguish hypotheses from confirmed causes.
+debug Rank competing causes and run the cheapest discriminating experiment|Record which prediction failed and revise the ranking
+root-cause Walk backward from the symptom to the earliest invalid state|Removing the causal condition eliminates the failure
+reproduce Reduce inputs and environment while preserving the failure signature|A clean run reproduces from documented steps
+trace Propagate a correlation ID across asynchronous boundaries|Find the last successful span and first missing transition
+bisect Use known good and bad revisions in an isolated worktree with a deterministic predicate|Verify both sides of the first bad change
+log-analysis Normalize timestamps and group repeated messages by signature|Separate initiating events from cascading retries
+crash-analysis Match symbols to the crashing build and isolate the first relevant frame|Confirm the frame using the exact binary version
+memory-leak Compare retained objects after repeated identical operations and cleanup|Distinguish bounded caching from growing retained references
+race-condition Force candidate interleavings with barriers instead of sleeps|Verify corrected ordering under both schedules
+network-debug Trace the configured endpoint through resolution, connection, TLS and application response|Report the first failing layer from the affected client
+api-debug Compare a redacted failing request to the documented contract field by field|Replay a minimal corrected request in a test environment
+build-debug Find the first actionable compiler or linker failure and isolate the target|A clean target build succeeds without cached output
+dependency-debug Compare resolved versions and peer constraints against the lockfile|A frozen clean install reproduces the resolution
+environment-debug Diff runtime versions, variable presence and paths without values|Changing a single environment difference reproduces the issue
+regression Compare old and new behavior on the same fixture and isolate changed assumptions|A permanent test protects the previously working path
+verify-fix Recheck the reported fix independently using original steps and a nearby variant|Record build identity and any remaining failure
+#Testing|Identify the behavior under test and an independent oracle. Use deterministic fixtures and isolate side effects.|Deliver runnable checks where possible with command, expected result, observed result and uncovered cases.
+test Map acceptance criteria to the cheapest reliable test layer|Every critical outcome has at least one assertion
+unit-test Isolate deterministic logic and table-drive boundary inputs|An intentionally wrong boundary fails locally
+integration-test Exercise real adapters against disposable dependencies|Rollback or cleanup leaves a clean second run
+e2e Drive a user journey using visible roles and stable data|Verify persisted outcome after reload
+contract-test Share consumer expectations with provider fixtures|A removed required field fails compatibility
+property-test Generate valid inputs from invariants and shrink failures|Replay a minimized counterexample by seed
+snapshot-test Normalize volatile values and review focused output diffs|A meaningful label change remains visible
+visual-test Freeze fonts, viewport and animations before image comparison|An intentional layout shift is detected
+load-test Model realistic arrival patterns on an authorized isolated target with stop limits|Report throughput, latency percentiles and errors together
+flake Diagnose shared state, clock and ordering through shuffled repeats|Reproduce using saved order and seed
+coverage Map uncovered branches to user risk and add meaningful assertions|New tests detect a changed condition
+fixtures Build minimal named data factories with explicit overrides|Parallel tests cannot reuse mutable records
+mock-test Fake external boundaries and compare fake outputs to a real contract|A changed provider shape exposes stale mocks
+smoke-test Select fast read-only checks across essential services|A missing dependency changes readiness as designed
+compatibility-test Choose oldest, newest and highest-use supported environments|Run the same fixture across the matrix
+acceptance-test Translate a requirement into a black-box demonstration|A stakeholder can verify the result without reading code
+#Security|Work defensively within supplied code and isolated fixtures. Use established libraries and vendor guidance. Keep secrets out of output.|Document the protected asset, expected control and positive and negative local tests. Avoid live adversarial probing.
+secure-defaults Review initial service exposure and default permissions|A fresh configuration denies privileged access
+authorization Centralize ownership and role checks on the server|Synthetic users can access only assigned records
+authentication Integrate a supported identity provider and validate sessions via its SDK|Expired test sessions request sign-in
+secrets Move credentials to the approved secret store and redact diagnostics|A sentinel value never appears in test logs
+privacy Map personal fields to purpose, retention and deletion handlers|Deletion propagates through derived indexes in fixtures
+input-validation Parse data at trust boundaries with typed limits|Reject malformed fields before persistence
+dependency-health Inventory locked packages and compare vendor advisories and supported fixes|Updated lockfile builds and passes compatibility checks
+headers Configure browser protections around required resource origins|Expected application resources still load in staging
+audit-log Record actor, operation, object and outcome with minimal fields|Denied and approved operations are distinguishable
+session-policy Set expiry, revocation and secure cookie settings through framework controls|Logout invalidates a local test session
+least-privilege Map each runtime identity to required operations and narrow grants|A fixture permits required reads and denies unrelated writes
+secure-storage Use platform secure storage and documented lifecycle APIs|Sign-out removes test credentials from the intended store
+#Performance|Capture a baseline on a fixed workload and build. Separate cold and warm runs and change one factor at a time.|Show before and after with units, sample count, variability and a correctness guard.
+profile Attribute wall time to CPU, waiting and I/O using a representative trace|The proposed change targets a measured hotspot
+cpu Reduce repeated work inside the hottest sampled stack|Check total CPU time at equal throughput
+memory Measure allocation rate and peak live data separately|Peak usage falls without increasing retained objects
+startup Move nonessential initialization beyond first usable interaction|Measure first action latency as well as first paint
+bundle Attribute compressed bytes to imports and split infrequent routes|Measure initial transfer and second navigation cost
+render Identify expensive layout, paint or redundant updates in a frame trace|Compare dropped frames during identical interaction
+latency Break a slow request into critical-path spans|Compare tail latency at a fixed arrival rate
+throughput Vary bounded worker counts until saturation|Identify the knee before queue growth
+io Batch small reads or writes within durability constraints|Compare syscall counts and verify persisted bytes
+cache-tuning Measure hit ratio, eviction churn and stale reads by key class|Replay a cold burst and a hot working set
+gpu Separate CPU submission from GPU frame cost and examine overdraw|Check visual equivalence at fixed resolution
+perf-budget Set a regression threshold from baseline noise and user goals|A synthetic slowdown triggers the budget check
+#DevOps|Inspect environment, current release and available recovery path. Prefer dry runs and isolated staging. Stay within explicit deployment scope.|Provide exact commands or config, health signals, stop conditions and rollback instructions. State what actually ran.
+ship Match artifact version to tested revision and verify release prerequisites|Block release on failed required checks or missing recovery
+ci Order quick checks before costly jobs and isolate caches by lockfile|A clean runner and cached runner agree
+cd Promote one immutable artifact between environments|Verify identical digest across promotion steps
+docker Separate build and runtime stages and minimize runtime permissions|Start the final image with only declared runtime inputs
+kubernetes Align readiness, startup and liveness probes with service behavior|A slow startup avoids restart loops
+infrastructure Review declarative resource changes against current state|Flag replacements and prove a second plan is stable
+monitoring Map user journeys to success and latency indicators|A simulated outage changes the relevant dashboard
+alerts Define actionable thresholds and deduplicate related symptoms|One incident produces one actionable notification in simulation
+incident Establish impact timeline, containment options and recovery signals|Confirm recovery from the affected user perspective
+rollback Check compatibility of prior binaries with current schema and config|Rehearse rollback against a staging snapshot
+config Define typed settings with precedence and startup validation|A missing required key produces a redacted diagnostic
+feature-flags Define default behavior, targeting, owner and expiry|Exercise enabled, disabled and provider-unavailable states
+runbook Turn a known failure into diagnostic branches and reversible actions|A second operator can follow the dry run
+disaster-recovery Order restoration by dependencies and define data and time objectives|Compare rehearsal recovery point and duration to targets
+#Git|Inspect working tree, base, branch and staged changes first. Preserve unrelated work. Avoid rewriting shared history.|Provide scoped changes and verification with remaining local edits clearly identified.
+review Review the diff against its base. Trace changed contracts to callers and report concrete regressions with file locations|Each finding includes a triggering input and impact
+commit Group coherent hunks and explain behavior and motivation|Review staged diff and run relevant checks before committing
+pull-request Draft a reviewer guide covering rationale, risk and test evidence|Compare against the actual target branch
+merge-conflict Reconstruct both sides from the common ancestor and preserve intentions|Exercise behavior from both branches
+branch-plan Order dependent branches and choose merge targets|Each proposed review contains only its own delta
+changelog Group user-visible changes since the last release by impact|Trace every entry to a merged change
+git-history Trace a behavior across renames and inspect surrounding changes|Verify attribution against the earlier revision
+worktree Isolate a task in a unique worktree from the intended base|Original working changes remain untouched
+issue-triage Normalize issue reports and merge duplicates by underlying symptom|Retain distinct reproduction environments
+release-tag Compare intended version with existing tags and release artifacts|Resolve the proposed tag to the tested revision before publishing
+#Documentation|Identify reader, starting knowledge and installed version. Use actual interfaces and clearly marked example values.|Return reader-ready text and verify commands or label untested steps.
+readme Lead with purpose, prerequisites and shortest successful run|A clean checkout reaches the documented output
+tutorial Teach one concept per runnable increment|Each step has an expected result and recovery hint
+api-docs Describe authentication, parameters, responses and error semantics|Validate sample payloads against the contract
+architecture-doc Trace one request through components and ownership boundaries|Each named module exists at the referenced path
+migration-guide Pair old and new usage with compatibility notes|An old example works after documented edits
+troubleshooting Organize symptoms by cheap discriminating checks|Every branch reaches a fix or useful escalation evidence
+code-explain Walk a concrete input through changing values and control flow|Predict output on a second example
+doc-review Compare instructions with current code and flag broken references|Recheck corrected links and commands
+release-notes Translate changes into user actions and upgrade warnings|Every breaking change has a migration step
+glossary Extract overloaded terms and define them with contrasting examples|Readers can distinguish neighboring concepts
+#Product|Identify user, task and evidence of friction. Label inferred needs and avoid inventing usage numbers.|Describe the change, success measure and guardrail against harm to another journey.
+polish Walk the main flow and repair the highest-impact visual and interaction defects first|Check loading, failure, empty and completed states at two widths
+upgrade Inspect current journeys and prioritize a coherent new capability over scattered additions|Existing saved data and primary workflows survive the upgrade
+discovery Turn complaints into testable customer problems|Distinguish observed behavior from requested solutions
+prioritize Rank features by reach, evidence, impact and effort ranges|Vary uncertain scores and flag unstable rankings
+analytics Define event names, trigger timing and minimal properties|One completed action emits one event on retry
+funnel Establish eligible cohort and ordered conversion steps|Reconcile counts after excluding repeated sessions
+experiment Define assignment unit, primary metric and stopping rule before launch|Check sample imbalance and avoid post-hoc success criteria
+retention Compare cohorts by first meaningful action and return window|Exclude cohorts too young for the window
+feedback Group feedback by job and severity while retaining counterexamples|Separate repeated reports from distinct users
+usability Write neutral tasks and record success, hesitation and recovery|Remove clues that reveal the intended control
+activation Identify the first value-producing event and reduce prerequisites|A new account can reach that event without optional setup
+product-audit Inventory shipped promises against working user journeys|Prioritize broken promises with reproducible evidence
+#Refactoring|Capture current behavior with characterization tests. Separate intentional behavior changes from structural moves.|Show affected callers and compare before and after behavior. Keep rollback small.
+fix Reproduce the defect, patch the first violated contract and rerun adjacent cases|The same test fails before and passes after
+extract-function Isolate a cohesive calculation and pass dependencies explicitly|Compare outputs for boundary inputs and side effects
+split-module Group code by independent reasons to change and migrate imports|No new import cycle appears
+rename Use symbol-aware rename and inspect serialized or dynamic references|Old persisted data still loads
+dead-code Check entry points, reflection and build variants before removing unreachable paths|Build every affected variant
+deduplicate Compare similar blocks for semantic differences before extracting shared policy|A caller-specific exception stays local
+dependency-inversion Move infrastructure behind a consumer-owned interface|Run domain logic with a fake adapter
+legacy-api Add compatibility adapters and migrate consumers incrementally|Verify zero remaining callers before retiring the old API
+type-hardening Replace nullable flag combinations with explicit domain variants|Invalid combinations become unrepresentable or rejected
+untangle Break cyclic dependencies by moving the shared contract inward|Dependency graph becomes acyclic for affected nodes
+modernize Upgrade one deprecated interface at a time against installed versions|Check deprecation output and previous behavior
+error-handling Preserve original causes and translate failures at public boundaries|Internal details remain out of user-facing errors
+#Tooling|Identify supported shells, platforms and project conventions. Prefer local deterministic operations and dry runs.|Provide usage, failure diagnostics and a repeatable example in a disposable workspace.
+cli Specify arguments, exit codes and separate machine output from diagnostics|Piped output remains parseable on failure
+scaffold Generate a minimal project from validated parameters|A second run preserves user-edited files
+automation Make repeated tasks resumable with explicit checkpoints|Interrupt after one step and resume without duplicate effects
+extension Bind editor commands to activation events and dispose resources|Reload the extension without duplicate commands
+lint-rule Match syntax nodes and exclude documented safe patterns|Run positive and negative fixtures
+formatter Preserve syntax while normalizing layout|Formatting twice yields byte-identical output
+codemod Transform syntax trees and report ambiguous cases without edits|Second pass proposes zero changes
+package Define public exports, included files and runtime dependencies|Install the packed artifact into a clean consumer
+devcontainer Pin toolchain and isolate machine-specific configuration|Rebuild from a clean environment and run smoke tests
+task-runner Declare inputs, outputs and dependencies for each task|Changing a source invalidates only dependent outputs
+#Orchestration|Check whether delegation is permitted and available. Otherwise perform roles sequentially yourself. Keep ownership explicit.|Integrate results against one acceptance contract. State which work ran independently and which remains unverified.
+delegate Draft bounded assignments with inputs, exclusions and return format|A recipient can complete a task without unstated context
+parallel-plan Compute independent work from dependency and file overlap|No simultaneous writers share a mutable target
+agent-review Separate implementer claims from independent verification|Reproduce at least one claimed result
+agent-merge Reconcile proposed patches in dependency order and retest interfaces|Combined changes pass a cross-boundary fixture
+context-brief Reduce a task to constraints, evidence and relevant paths|A reader can identify forbidden edits and completion criteria
+role-design Assign decision rights and escalation boundaries by specialty|Every disputed decision has one final owner
+consensus Compare proposals against common criteria and run a tie-breaking test|Document evidence that resolves disagreement
+agent-budget Allocate limited runs by expected information gain|Stop repeated attempts with no new evidence
+agent-recovery Recover incomplete work from artifacts and checkpoints|Do not replay a previously completed external effect
+agent-contract Define typed handoff fields and validation requirements|Reject incomplete results before downstream use
+work-queue Order ready tasks by prerequisites and assign unique ownership|A retried task cannot complete twice
+agent-audit Match reported changes to actual diffs and test output|Flag any success claim without evidence
+#Modes|Establish the requested outcome and authorized scope. Read relevant project instructions. Combine focused catalog entries as needed.|Finish available work and summarize results, tests, decisions and blockers. Do not claim unavailable capabilities.
+autopilot Break open-ended work into reversible increments and verify after each|Every requested item maps to evidence or a specific blocker
+architect-mode Explore two designs and record the decision before coding|Chosen boundaries satisfy the hardest constraint
+senior-mode Review implementation for maintainability, contracts and operational support|Explain the cost of every new abstraction
+startup-mode Build the shortest usable journey from entry to value|A fresh user can complete the core task
+production-mode Harden failure recovery, observability and deployment readiness|Rehearse a dependency outage and recovery
+teacher-mode Demonstrate one concept then invite a prediction and give targeted feedback|Use a new example to check transfer
+swarm-mode Partition work by ownership and synchronize at defined integration points|Check shared interfaces after recombination
+rescue-mode Snapshot current failures and restore a minimal working baseline first|Record the first green build before adding features
+perfection-mode Rank remaining defects by user impact and iterate on measurable gains|Stop when acceptance criteria pass or further progress needs new evidence
+speed-mode Target the smallest useful change and run focused checks|State which wider checks remain outstanding
+research-mode Form a testable question and compare authoritative sources with experiments|Resolve or explicitly flag contradictory evidence
+maintenance-mode Inventory recurring failures and address the highest-cost repeat issue|Add a recurrence detector or regression test
+challenge-mode Construct the strongest counterexample to a proposed solution|State what evidence would sustain the original recommendation
+release-mode Coordinate versioning, documentation, checks and gated rollout|Match the deliverable to verified build evidence

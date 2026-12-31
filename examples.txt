@@ -1,0 +1,342 @@
+dev|Choose the right skills to fix my game and redesign its menu
+ultrathink|Should I run the assistant on the Mac or the robot? Compare both with my current setup
+reverse|Show me what happens when I press Play
+research|Check if my version supports offline saves
+assumptions|What am I assuming about Wi-Fi in this game?
+decision-record|Record why we chose SQLite and when to reconsider
+estimate|Estimate the work for a two-player mode
+feasibility|Can this laptop run the game at 60 FPS?
+cost-model|Estimate monthly hosting costs for 500 players
+dependency-map|Show which parts of my app use the score library
+blast-radius|What could break if I rename player ID?
+invariants|Write rules that keep coin balances valid
+benchmark-choice|Compare two game engines on the same scene
+buy-build|Should we build our own chat or use a service?
+failure-analysis|What happens if saving fails halfway through?
+simplify|Do we really need three separate servers?
+plan|Plan a playable first version of my RPG
+spec|Define exactly how trading should work
+stories|Split a quest editor into small useful features
+acceptance|How do we know the checkpoint system works?
+scope|What can we leave out of version one?
+roadmap|Put my learning platform updates in order
+critical-path|Which delay would push back launch day?
+risk-register|List launch risks and how to spot them
+migration-plan|Plan a safe switch to the new save format
+rollout-plan|Plan a beta for 5% of players
+spike|Spend one experiment checking whether voice input is fast enough
+backlog|Sort these 40 bug reports by impact
+release-scope|Which fixes belong in tomorrow’s patch?
+handoff|Prepare a new chat to continue this project
+architect|Design the main parts of a coding academy
+domain-model|Define how players, teams and matches relate
+state-machine|Map the transitions from lobby to game over
+event-driven|Design events for completing quests and earning XP
+service-split|Should matchmaking become a separate service?
+monolith|Organize one app into independent modules
+multi-tenant|Keep each school’s student data separate
+queue-design|Plan how workers process uploaded videos
+cache-design|Decide when to refresh cached leaderboard scores
+offline-first|Let players edit levels without Wi-Fi
+capacity|How many simultaneous matches can we support?
+resilience|Keep the menu usable when the rewards service is down
+consistency|When must a new score show up immediately?
+plugin-design|Design an add-on system for my editor
+data-flow|Trace where a deleted profile’s information goes
+observability-design|What should we record to explain slow saves?
+build|Build a working quiz that saves scores
+python|Read a CSV and report malformed rows
+typescript|Handle every possible quest status with types
+javascript|Stop duplicate clicks after reopening a menu
+rust|Read a settings file without crashing on a missing key
+go|Cancel background workers when a request ends
+cpp|Fix ownership of a game texture
+c|Read a fixed-size packet safely
+java|Separate player rules from file storage
+csharp|Cancel a pending level download
+swift|Stop background updates when an iPhone screen closes
+kotlin|Cancel an Android screen’s background tasks
+sql|Calculate total sales without double-counting items
+shell|Write a Mac script that handles spaces in filenames
+algorithm|Find a faster way to match opponents
+parser|Read commands like give player 5 coins
+concurrency|Stop two workers from claiming the same task
+streaming|Process a huge file a chunk at a time
+serialization|Make old saved games readable after an update
+datetime|Schedule a daily quest across daylight saving changes
+design|Design the lesson screen for a coding academy
+design-system|Create shared colors, spacing and button styles
+anti-slop|Remove generic AI-looking cards from my homepage
+visual-audit|Mark what looks wrong in this screenshot
+pixel-perfect|Compare my page against my supplied mockup
+motion|Make the inventory drawer slide smoothly
+typography|Make long lesson titles easier to read
+palette|Pick readable colors for success and failure
+responsive|Fix the sidebar covering the play button on phones
+dashboard|Show XP, streak and recent activity clearly
+components|Build a reusable button with loading and error states
+microinteractions|Show immediate feedback when a player saves
+accessibility|Make the quiz usable with a keyboard
+ux-review|Find where a beginner gets stuck signing up
+brand|Give my coding app a consistent personality
+icons|Make these toolbar icons look equally sized
+layout|Align the editor and instructions side by side
+dark-mode|Fix unreadable graphs in dark mode
+onboarding|Get new players into their first match faster
+design-qa|Check every screen against my approved design
+react|Stop a React component subscribing twice
+vue|Fix a Vue total that doesn’t update
+svelte|Clean up timers when a Svelte panel closes
+nextjs|Keep private settings out of my Next.js browser code
+css|Find which CSS rule is stretching the page
+forms|Keep my draft when submission fails
+routing|Make Back return to the previous lesson
+frontend-state|Keep my profile picture consistent across screens
+fetch|Stop an old search replacing newer results
+hydration|Fix the page changing on first load
+i18n|Add Chinese and English lesson labels
+pwa|Make downloaded lessons open offline
+charts|Show missing practice days correctly on a graph
+tables|Keep the right player selected after sorting
+websocket|Recover live match updates after reconnecting
+frontend-build|Fix blank pages when hosted under a subfolder
+api|Define requests and errors for saving a score
+rest|Stop one edit overwriting a newer edit
+graphql|Reduce repeated queries for a list of teams
+grpc|Keep old app clients working after a message update
+webhooks|Handle repeated payment notifications safely
+pagination|Stop results appearing on two pages
+idempotency|Make retries award XP only once
+jobs|Resume a failed batch of video conversions
+scheduler|Schedule the weekly reset without running it twice
+rate-limit|Limit how often one player can send requests
+file-upload|Reject oversized uploads and clean up partial files
+notifications|Respect notification choices when sending reminders
+search|Put exact course titles above partial matches
+api-version|Support both old and new app responses
+middleware|Put sign-in checks and error logging in the right order
+server-shutdown|Finish active saves before stopping the server
+schema|Design tables for players, quests and rewards
+indexes|Speed up finding a player’s recent matches
+query-plan|Explain why this database query scans so many rows
+transactions|Prevent two players buying the last item
+db-migrate|Change the database while older clients still run
+backfill|Fill missing XP totals without restarting from zero
+backup|Prove we can restore yesterday’s backup
+dedupe|Merge duplicate profiles while preserving scores
+partition|Split match history by month
+connection-pool|Stop servers running out of database connections
+orm|Find why listing 30 players causes 31 queries
+data-quality|Find impossible dates and duplicate player IDs
+ios|Restore the correct iPhone screen after reopening
+android|Keep my Android draft when rotating the phone
+flutter|Stop a Flutter widget updating after it closes
+react-native|Check why this React Native feature only works on Android
+mobile-storage|Upgrade saved phone data without losing notes
+push|Open the correct lesson from a notification
+permissions|Keep practice mode usable if camera access is denied
+deep-link|Open a shared quest link after sign-in
+mobile-sync|Merge offline edits when the phone reconnects
+battery|Find why the app drains battery overnight
+mobile-layout|Keep Submit visible above the phone keyboard
+mobile-release|Check that the new mobile build upgrades cleanly
+game-design|Design a two-minute arena game with a clear win condition
+gameplay|Implement collecting a key and opening a door
+game-feel|Make jumping respond faster to a button press
+game-loop|Give players a new decision after each round
+combat|Make each sword swing hit only once per enemy
+level-design|Design a level that teaches wall jumps gradually
+world-building|Connect three rival towns through a shared resource
+game-ai|Make guards stop chasing when they lose sight of me
+game-economy|Check whether players earn coins too quickly
+progression|Prevent duplicate level-up rewards
+multiplayer|Fix players jumping around after reconnecting
+game-ui|Make the inventory block attacks while open
+game-physics|Stop fast objects passing through walls
+game-animation|Cancel a dodge without leaving the character stuck
+unity|Check Unity scenes for missing prefab references
+roblox|Make Roblox rewards consistent for two players
+scratch|Check whether my Scratch game actually has playable scripts
+webgame|Fix canvas clicks after resizing the browser
+playtest|Find where new players abandon the tutorial
+balance|Check whether one strategy wins too often
+ai-architect|Decide which parts of the assistant should use AI
+local-llm|Test whether a small model fits on my device
+model-selector|Compare models for planning short robot tasks
+agent-builder|Build an assistant that knows when to stop retrying
+multi-agent|Compare several AI specialists against one assistant
+prompt-engineer|Improve my prompt using questions it hasn’t seen
+rag|Answer questions from my SDK docs with sources
+embeddings|Find related lessons by meaning instead of exact words
+ai-memory|Let a user correct a remembered preference
+tool-calling|Check AI-generated arguments before calling a tool
+mcp-builder|Expose my lesson search as an MCP tool
+vision|Map detected hands back onto the original image
+speech|Prevent a partial voice command from firing twice
+ai-evaluation|Grade my assistant against known answers
+inference-optimize|Make local AI answer faster without losing accuracy
+context-manager|Keep key decisions when a chat gets long
+ai-workflow|Resume an interrupted AI task from its last successful step
+ai-debug|Find whether a wrong answer came from search or the model
+robot-architect|Design how the assistant connects its camera, planner and lights
+vbot|Explain why VBot says ready but localhost refuses connections
+vbot-addon|Check my VBot add-on manifest and packaged files
+robot-vision|Stop tracking a person after they leave the camera
+pose-detection|Tell a right-hand raise from a mirrored left hand
+robot-voice|Prevent the assistant from reacting to its own speech
+sensor-fusion|Combine sensor readings taken at different times
+robot-behaviour|Cancel a waiting robot task before it triggers
+edge-ai|Measure which part of on-device vision is slow
+robot-simulator|Test a missing robot acknowledgment without hardware
+robot-diagnostics|Find where the dashboard loses contact with VBot
+robot-safety|Simulate lost control signals and safe recovery
+debug|Work out why the game crashes after a round
+root-cause|Trace a negative score back to the first wrong update
+reproduce|Reduce this crash to a few repeatable steps
+trace|Follow a save through the browser, server and database
+bisect|Find the first code change that broke loading
+log-analysis|Separate the first error from repeated retry messages
+crash-analysis|Explain this crash report using the matching build
+memory-leak|Find why RAM rises each time I open the editor
+race-condition|Reproduce two threads overwriting one another
+network-debug|Find why the device connection times out
+api-debug|Compare this failing request with a working one
+build-debug|Find the first real error in this long build log
+dependency-debug|Resolve incompatible package versions
+environment-debug|Find why this runs on one Mac but fails on another
+regression|Find what changed since the last working release
+verify-fix|Confirm the latest patch really fixes the reported bug
+test|Choose the right tests for a new trading feature
+unit-test|Check XP at 99, 100 and 101 points
+integration-test|Test the score service with a disposable database
+e2e|Sign in, finish a lesson and verify progress after reload
+contract-test|Check whether the new server still supports my old app
+property-test|Try many generated inventories and check totals stay correct
+snapshot-test|Compare saved UI output while ignoring timestamps
+visual-test|Catch unexpected layout shifts using screenshots
+load-test|Measure how a test server handles rising traffic
+flake|Find why the same test randomly passes or fails
+coverage|Identify important behavior my tests never check
+fixtures|Build reusable sample players for tests
+mock-test|Make a fake payment service behave like the real contract
+smoke-test|Check whether the app starts and can read a lesson
+compatibility-test|Run the same feature on supported browser versions
+acceptance-test|Prove a new player can finish the first quest
+secure-defaults|Check what a new installation exposes by default
+authorization|Make sure players can only edit their own profiles
+authentication|Verify that expired sessions require sign-in
+secrets|Keep private keys out of logs and source files
+privacy|Trace which personal information the app keeps
+input-validation|Reject invalid usernames before saving them
+dependency-health|Check whether our dependency versions need security updates
+headers|Set browser protections without breaking required assets
+audit-log|Record who changed a team setting without saving private data
+session-policy|Check whether signing out really ends the session
+least-privilege|Give a reporting worker read-only access
+secure-storage|Store sign-in tokens using the phone’s secure storage
+profile|Find where this slow app spends its time
+cpu|Reduce repeated calculations in the game loop
+memory|Lower the memory needed to load large images
+startup|Measure time from launch to the first usable button
+bundle|Reduce the JavaScript downloaded on first visit
+render|Find why scrolling drops frames
+latency|Explain why some saves take four seconds
+throughput|Find how many jobs the server can finish per minute
+io|Reduce tiny file writes without losing saved progress
+cache-tuning|Check why the cache keeps throwing away useful items
+gpu|Find what makes this 3D scene slow to draw
+perf-budget|Fail a build when the homepage gets noticeably slower
+ship|Check whether this exact build is ready to release
+ci|Run automated tests whenever code changes
+cd|Promote the tested build from staging to production when authorized
+docker|Package my server in a small container
+kubernetes|Stop a slow-starting service from restarting repeatedly
+infrastructure|Preview which cloud resources a settings change would replace
+monitoring|Show when players cannot finish matches
+alerts|Warn the operator when saves keep failing
+incident|Organize the response to an outage
+rollback|Check whether we can return to the previous release
+config|Catch a missing setting before the server starts
+feature-flags|Turn a new feature on for selected testers
+runbook|Write a checklist for recovering a failed worker
+disaster-recovery|Rehearse restoring the whole service after data loss
+review|Review my changes for bugs before I merge
+commit|Group only the login fix into a commit
+pull-request|Write a clear pull request with test evidence
+merge-conflict|Resolve two edits while keeping both intended behaviors
+branch-plan|Split a large update into reviewable branches
+changelog|List user-visible changes since the last version
+git-history|Find who changed this function and why
+worktree|Try a fix separately without disturbing unfinished edits
+issue-triage|Group duplicate bug reports and prioritize blockers
+release-tag|Check that the release tag points to the tested code
+readme|Write setup instructions for someone new to my project
+tutorial|Teach Python loops using a working score counter
+api-docs|Document the leaderboard API with example responses
+architecture-doc|Explain how a lesson travels from database to browser
+migration-guide|Show developers how to move from version one to two
+troubleshooting|Write a guide for diagnosing a blank screen
+code-explain|Walk through this function with an example input
+doc-review|Check whether the setup instructions still work
+release-notes|Explain the update to players in plain language
+glossary|Explain terms like client, server and session
+polish|Make the lesson editor easier to use and check the result
+upgrade|Plan and build a meaningful update while preserving progress
+discovery|Find the problem behind requests for more hints
+prioritize|Rank five proposed features by impact and effort
+analytics|Count each completed lesson only once
+funnel|Find where learners drop out between signup and lesson one
+experiment|Design a fair test of two tutorial styles
+retention|Measure how many new players return a week later
+feedback|Group complaints without counting one player ten times
+usability|Write a test that lets beginners try the app without coaching
+activation|Help new users reach their first successful code run
+product-audit|Compare the features we promise with what actually works
+fix|Fix and retest the bug that resets my score
+extract-function|Move the repeated XP calculation into one function
+split-module|Break this huge game file into smaller modules
+rename|Rename a field while keeping old saves readable
+dead-code|Check whether this unused-looking function can be removed
+deduplicate|Combine two similar reward rules safely
+dependency-inversion|Let tests use a fake database without changing game rules
+legacy-api|Replace an old API without breaking existing callers
+type-hardening|Make impossible game states harder to create
+untangle|Break the circular dependency between inventory and trading
+modernize|Replace a deprecated library call without changing behavior
+error-handling|Show helpful errors while preserving the original cause
+cli|Build a command-line tool that exports match scores
+scaffold|Generate a starter project without overwriting my edits
+automation|Make an interrupted batch job safe to rerun
+extension|Add a command to my editor and clean it up on reload
+lint-rule|Flag a coding mistake automatically in the editor
+formatter|Format code without changing what it does
+codemod|Update hundreds of old function calls safely
+package|Verify the packaged library works in a new project
+devcontainer|Give developers the same isolated setup
+task-runner|Rerun only build steps affected by my changes
+delegate|Write a precise assignment for a second developer
+parallel-plan|Decide which tasks can run together without file conflicts
+agent-review|Check another agent’s claimed fix independently
+agent-merge|Combine two agents’ patches and test them together
+context-brief|Summarize just what another developer needs to start
+role-design|Decide who designs, implements and verifies a feature
+consensus|Resolve disagreement between two proposed designs
+agent-budget|Set limits on repeated AI attempts
+agent-recovery|Resume work after an agent stops halfway
+agent-contract|Define what one agent must return to the next
+work-queue|Assign ready tasks without giving two workers the same job
+agent-audit|Compare an agent’s completion report with the actual changes
+autopilot|Complete the authorized upgrade and check every requested item
+architect-mode|Compare two architectures before writing code
+senior-mode|Review this design for long-term maintenance problems
+startup-mode|Build the smallest usable version of my idea
+production-mode|Prepare the app for real failures and recovery
+teacher-mode|Teach me this code and quiz me as we go
+swarm-mode|Coordinate several authorized specialists on independent parts
+rescue-mode|Get my broken project running before adding features
+perfection-mode|Keep improving the editor until these specific tests pass
+speed-mode|Make the smallest useful fix and run focused checks
+research-mode|Investigate conflicting SDK documentation and test the claim
+maintenance-mode|Find and prevent the most expensive recurring bug
+challenge-mode|Try to disprove my design with a realistic counterexample
+release-mode|Coordinate the version, tests, release notes and recovery plan

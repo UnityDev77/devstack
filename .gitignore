@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+.venv/
+dist/
+.agents/skills/devstack-*/
+references/
+scripts/tasks.json
+scripts/signals.txt
+scripts/examples.txt
+scripts/devstack.py
+devstack-progress*.json*
+retrieval.csv

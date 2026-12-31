@@ -1,0 +1,44 @@
+"""Verify a clean checkout and compare all packaged procedures."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+if not __debug__:
+    raise SystemExit('Run without -O to enable assertions')
+root = Path(__file__).resolve().parent
+
+def run(*args, cwd=root):
+    return subprocess.check_output([sys.executable, *args], cwd=cwd, text=True)
+
+print(run('build.py'), end='')
+package = root / 'dist/devstack-1.4.0-chatgpt.zip'
+first = package.read_bytes()
+run('build.py')
+assert first == package.read_bytes(), 'Repeated builds differ'
+print(run('check.py'), end='')
+with tempfile.TemporaryDirectory() as temp:
+    folder = Path(temp)
+    with zipfile.ZipFile(package) as z:
+        assert z.testzip() is None and len(set(z.namelist())) == 30
+        z.extractall(folder)
+    tasks = json.loads((folder / 'scripts/tasks.json').read_text())
+    assert len(tasks) == 342
+    for name, task in tasks.items():
+        local = root / '.agents/skills' / ('devstack-' + name) / 'SKILL.md'
+        body = local.read_text().split('\n---\n', 1)[1].strip()
+        ref = (folder / 'references' / (task['group'] + '.md')).read_text()
+        assert body in ref and task['example'] in body, name
+
+    def cli(*args):
+        return json.loads(run('scripts/run.py', *args, cwd=folder))
+
+    assert cli('suggest', 'tests fail randomly')[0] == 'flake'
+    assert cli('inspect', 'python', 'scripts/run.py')['observation']['functions'] > 0
+    assert cli('start', 'debug', 'fix')['steps'][0]['status'] == 'pending'
+    assert cli('blocked', 'Missing sample')['steps'][0]['status'] == 'blocked'
+    assert cli('verified', 'Reproduced with a fixture')['next'] == tasks['fix']
+    assert len(cli('status')['steps'][0]['history']) == 2
+print('PASS: reproducible archive, 342 paired workflows and isolated runner checks')

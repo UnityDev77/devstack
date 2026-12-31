@@ -1,0 +1,35 @@
+memory-leak|growing memory,ram climbs,heap grows,retained objects,内存泄漏,ram increases,memory rises,heap increasing
+fetch|old results,stale search,older response,outdated results,旧结果,previous query results,delayed search results,stale autocomplete
+frontend-build|blank subfolder,blank production,missing assets,base path
+responsive|phone overlaps,mobile overflow,narrow screen,手机错位
+game-feel|sluggish jumping,laggy controls,input lag,unresponsive jump,操作手感
+game-physics|through walls,tunneling,collision detection,穿墙,projectile clips,thin obstacles,collision misses
+multiplayer|players teleport,rubber banding,server reconciliation,network prediction
+progression|reward twice,duplicate rewards,xp unlock,level up
+vbot|vbot localhost,vbot running,机器狗连接
+pose-detection|hands robot,raised hand,wrist shoulder,body landmarks,举手
+local-llm|offline language model,local model,on device llm,本地模型
+debug|stopped working,doesn't work,broken yesterday,not working,不工作
+flake|randomly tests,flaky,intermittent tests,偶发测试,test some of the time,test sporadic,tests inconsistent,sometimes fails test
+race-condition|two threads,concurrent update,lost update,竞态
+idempotency|duplicate orders,retrying creates,charged twice,duplicate submissions,重复下单
+git-history|who changed,git blame,who introduced,谁改了
+polish|professional ui,polish ui,better looking,visual polish,美化界面
+code-explain|line by line,explain function,walk through code,逐行解释
+db-migrate|database column,schema migration,zero downtime migration,数据库迁移
+startup|slow launch,forever launch,cold start,slow boot,启动慢
+network-debug|connection time out,connection refused,dns failure,connection timeout,连接超时
+forms|form loses,submit fails,invalid fields,表单,preserve form,form error,field validation
+anti-slop|ai generated,generic design,looks generic,AI味
+game-loop|another round,repeat play,core loop,玩法循环
+pagination|repeat pages,duplicate pages,page cursor,分页
+rollback|previous deployment,revert release,undo deployment,回滚
+merge-conflict|conflicting merge,conflict markers,合并冲突
+accessibility|keyboard navigation,screen reader,keyboard dialog,无障碍
+i18n|translations,right to left,plural forms,多语言
+backup|restore backup,restore snapshot,恢复备份
+review|review changes,review diff,code review,代码审查
+build|build app,create app,build project,开发应用
+plan|plan only,project roadmap,先规划
+test|write tests,add tests,测试用例
+fix|fix bug,repair defect,修复错误

@@ -1,0 +1,10 @@
+scratch|Check a Scratch archive for missing costumes and broken broadcasts
+progression|Players get XP twice when they reload after a reward
+authentication|Check that expired sessions are rejected on login
+vbot|VBot is ready but the dashboard cannot reach the robot
+game-economy|Compare currency sources and sinks after many rounds
+pose-detection|Can the app tell my left wrist from the right one
+test|Write tests for the course exercises
+package|Check that my published package includes all runtime files
+accessibility|Can I complete the lesson with a keyboard alone
+network-debug|Localhost refuses the connection to the device
