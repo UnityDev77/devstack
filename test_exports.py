@@ -8,7 +8,7 @@ if not __debug__:raise SystemExit('Enable assertions')
 export()
 with tempfile.TemporaryDirectory() as temp:
     root=Path(temp)
-    with zipfile.ZipFile(DIST/'devstack-1.5.0-multi-ai.zip') as z:
+    with zipfile.ZipFile(DIST/'devstack-1.5.1-multi-ai.zip') as z:
         assert z.testzip() is None
         z.extractall(root)
     pack=root/'devstack'
@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory() as temp:
             if f.is_file():assert f.read_bytes()==(dest/f.relative_to(src)).read_bytes()
         out=subprocess.check_output([sys.executable,str(dest/'scripts/run.py'),'suggest','tests fail randomly'],cwd=root)
         assert json.loads(out)[0]=='flake'
-    with zipfile.ZipFile(pack/'devstack-1.5.0-claude.zip') as z:
+    with zipfile.ZipFile(pack/'devstack-1.5.1-claude.zip') as z:
         assert 'devstack/SKILL.md' in z.namelist() and len(z.namelist())==30
         z.extractall(root/'claude-chat')
     check_copy(root/'claude-chat/devstack')

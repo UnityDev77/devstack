@@ -14,7 +14,7 @@ def run(*args, cwd=root):
     return subprocess.check_output([sys.executable, *args], cwd=cwd, text=True)
 
 print(run('build.py'), end='')
-package = root / 'dist/devstack-1.5.0-chatgpt.zip'
+package = root / 'dist/devstack-1.5.1-chatgpt.zip'
 first = package.read_bytes()
 run('build.py')
 assert first == package.read_bytes(), 'Repeated builds differ'

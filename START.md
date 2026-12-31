@@ -1,4 +1,4 @@
-# Devstack 1.5 • Choose your assistant
+# Devstack 1.5.1 • Choose your assistant
 
 **Start in the folder containing `install.py`, `skill/` and `chat/`.** If you see `build.py` instead, you have the source. Run `python3 export.py` with Python 3.10+ and extract the multi-AI ZIP from `dist/`. On Windows use `py -3` in place of `python3`.
 
@@ -16,11 +16,11 @@ Paste the error or a small, non-sensitive code sample too. For a mixed task atta
 
 ## Claude chat
 
-If custom skills are enabled, upload **devstack-1.5.0-claude.zip** intact under Skills, enable Devstack and ask for a workflow. This ZIP includes a top-level skill folder. It is separate from the Claude Code plugin.
+If custom skills are enabled, upload **devstack-1.5.1-claude.zip** intact under Skills, enable Devstack and ask for a workflow. This ZIP includes a top-level skill folder. It is separate from the Claude Code plugin.
 
 ## ChatGPT
 
-If your account supports skill uploads, select Add in Skills and upload the inner **devstack-1.5.0-chatgpt.zip** intact. Select Devstack and ask for a workflow. The outer multi-AI ZIP is for distribution only.
+If your account supports skill uploads, select Add in Skills and upload the inner **devstack-1.5.1-chatgpt.zip** intact. Select Devstack and ask for a workflow. The outer multi-AI ZIP is for distribution only.
 
 ## Coding assistants
 

@@ -14,7 +14,7 @@ A useful first experiment runs the tests in both orders with the same seed and a
 
 ## Choose your setup
 
-Get the **v1.5.0 multi-AI ZIP** from [Releases](https://github.com/UnityDev77/devstack/releases) and extract it once. Open the folder containing `START.md`.
+Get the **v1.5.1 multi-AI ZIP** from [Releases](https://github.com/UnityDev77/devstack/releases) and extract it once. Open the folder containing `START.md`.
 
 | Where you work | First step |
 |---|---|
@@ -39,7 +39,7 @@ python3 scripts/run.py inspect python devstack.py
 
 The search should suggest `/flake`. Inspection reports observations and the next check. Only inspect files you are authorized to read. Keep credentials and private material out of reports.
 
-Run `python3 export.py` to generate `dist/devstack-1.5.0-multi-ai.zip`. Extract it before running the installer. The source checkout and the extracted package have different layouts.
+Run `python3 export.py` to generate `dist/devstack-1.5.1-multi-ai.zip`. Extract it before running the installer. The source checkout and the extracted package have different layouts.
 
 ## Track a repair
 
@@ -64,7 +64,7 @@ After observing evidence, use `python3 scripts/run.py verified "your actual obse
 
 ## What the checks cover
 
-Run `python3 verify.py` to rebuild twice, check routing and test the extracted ChatGPT bundle in a temporary directory. Run `python3 audit.py` for a separate retrieval report. Tests cover package integrity and selected behaviors. They do not establish expert performance on every project or confirm account-wide installation.
+Run `python3 verify.py` to rebuild twice, check routing and test the extracted ChatGPT bundle in a temporary directory. Run `python3 audit.py` for a separate retrieval report. Tests cover package integrity and selected behaviors. The 342 boundary checks are instructions, not 342 independently proven AI workflows. Private project files and test transcripts are not published. For v1.5.1, 36 distinct specialist-related project boundaries were exercised privately: 15 targeted observations and 21 partial or substituted checks. The remaining 306 have no behavioral test in this evaluation. None of this constitutes a full independent end-to-end AI efficacy evaluation.
 
 Run `python3 test_exports.py` to check all six installer targets, repeat installs and the chat catalog offline.
 

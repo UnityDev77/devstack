@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.1
+
+- Added 342 distinct specialist boundary checks, expected outcomes and failure-isolation instructions.
+- Added before/after comparison, structured diagnostics and evidence-based failure handling.
+- Rebuilt ChatGPT, Claude and Multi-AI exports.
+- Expanded private project boundary-case testing; see README verification scope.
+
 ## 1.5.0
 
 - Added six project installation targets, a local Claude Code plugin and standalone Markdown guides.
